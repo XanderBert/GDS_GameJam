@@ -9,6 +9,15 @@ public class Fireplace : MonoBehaviour
     [Tooltip("Looping fire sound, plays while the fire is lit.")]
     [SerializeField] AudioSource fireLoop;
 
+    [Header("Sprites")]
+    [SerializeField] SpriteRenderer spriteRenderer;
+    [SerializeField] Sprite unlitSprite;
+    [SerializeField] Sprite lowLitSprite;
+    [SerializeField] Sprite litSprite;
+    [Tooltip("Below this total light power the low lit sprite is shown.")]
+    [Min(0f)] [SerializeField] float lowLightThreshold = 5f;
+    [SerializeField] Sprite burnedOutSprite;
+
 #if UNITY_EDITOR
     [Header("Debug Mode")]
     [Tooltip("Spawned into the fire by the debug button in the inspector.")]
@@ -33,9 +42,15 @@ public class Fireplace : MonoBehaviour
     public event Action<Burnable> OnFuelAdded;
     public event Action OnFireOut;
 
+    void Awake()
+    {
+        SetSprite(unlitSprite);
+    }
+
     void Reset()
     {
         GetComponent<Collider2D>().isTrigger = true;
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -52,6 +67,7 @@ public class Fireplace : MonoBehaviour
         if (fireLoop != null && !fireLoop.isPlaying) fireLoop.Play();
         burnable.OnConsumed += HandleConsumed;
         burnable.Ignite();
+        UpdateLitSprite();
 
         OnFuelAdded?.Invoke(burnable);
     }
@@ -61,10 +77,25 @@ public class Fireplace : MonoBehaviour
         burnable.OnConsumed -= HandleConsumed;
         _burning.Remove(burnable);
 
-        if (IsLit) return;
+        if (IsLit)
+        {
+            UpdateLitSprite();
+            return;
+        }
 
         if (fireLoop != null) fireLoop.Stop();
+        SetSprite(burnedOutSprite);
         OnFireOut?.Invoke();
+    }
+
+    void UpdateLitSprite()
+    {
+        SetSprite(TotalLightPower < lowLightThreshold ? lowLitSprite : litSprite);
+    }
+
+    void SetSprite(Sprite sprite)
+    {
+        if (spriteRenderer != null && sprite != null) spriteRenderer.sprite = sprite;
     }
 
 #if UNITY_EDITOR

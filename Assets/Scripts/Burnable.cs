@@ -1,13 +1,14 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 // A piece of fuel. Tuning lives in a BurnableData asset.
 public class Burnable : MonoBehaviour
 {
     [SerializeField] BurnableData data;
 
-    [Tooltip("Optional. If empty, a point light is created as a child.")]
-    [SerializeField] Light burnLight;
+    [Tooltip("Optional. If empty, a 2D point light is created as a child.")]
+    [SerializeField] Light2D burnLight;
 
     public BurnableData Data => data;
     public bool IsBurning { get; private set; }
@@ -23,8 +24,8 @@ public class Burnable : MonoBehaviour
         {
             var lightObject = new GameObject("BurnLight");
             lightObject.transform.SetParent(transform, false);
-            burnLight = lightObject.AddComponent<Light>();
-            burnLight.type = LightType.Point;
+            burnLight = lightObject.AddComponent<Light2D>();
+            burnLight.lightType = Light2D.LightType.Point;
         }
         burnLight.enabled = false;
         TimeUntilConsumed = data.burnDuration;
@@ -38,7 +39,7 @@ public class Burnable : MonoBehaviour
         TimeUntilConsumed = data.burnDuration;
 
         burnLight.color = data.lightColor;
-        burnLight.range = data.lightRange;
+        burnLight.pointLightOuterRadius = data.lightRange;
         burnLight.intensity = data.lightPower;
         burnLight.enabled = true;
 

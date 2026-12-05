@@ -262,9 +262,16 @@ public class Burnable : MonoBehaviour
     void UpdateVisual()
     {
         // Damped spring back to 1.
-        const float stiffness = 300f, damping = 14f;
-        _squashVelocity += (Vector2.one - _squash) * (stiffness * Time.deltaTime) - _squashVelocity * (damping * Time.deltaTime);
-        _squash += _squashVelocity * Time.deltaTime;
+        // Substepped: a single big step  makes this spring explode?
+        const float stiffness = 300f, damping = 14f, maxStep = 1f / 120f;
+        float remaining = Time.deltaTime;
+        while (remaining > 0f)
+        {
+            float dt = Mathf.Min(remaining, maxStep);
+            remaining -= dt;
+            _squashVelocity += (Vector2.one - _squash) * (stiffness * dt) - _squashVelocity * (damping * dt);
+            _squash += _squashVelocity * dt;
+        }
 
         _hoverAmount = Mathf.MoveTowards(_hoverAmount, _hovered ? 1f : 0f, Time.deltaTime * 8f);
         float hoverScale = 1f + 0.12f * _hoverAmount + (IsHeld ? 0.1f : 0f);

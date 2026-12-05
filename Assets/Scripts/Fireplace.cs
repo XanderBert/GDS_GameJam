@@ -35,6 +35,10 @@ public class Fireplace : MonoBehaviour
     [Min(0f)] [SerializeField] float settleSpread = 0.9f;
     [SerializeField] Vector2 settleOffset = new Vector2(0f, -0.2f);
 
+    [Header("Embers")]
+    [Tooltip("Seconds the embers glow after the last fuel burns out. Fuel that catches in this time relights the fire.")]
+    [Min(0f)] [SerializeField] float emberTime = 4f;
+
 #if UNITY_EDITOR
     [Header("Debug Mode")]
     [Tooltip("Each one gets a button in the inspector that spawns it into the fire.")]
@@ -46,6 +50,8 @@ public class Fireplace : MonoBehaviour
 
     public IReadOnlyList<Burnable> Burning => _burning;
     public bool IsLit => _burning.Count > 0;
+    // Out of fuel but can still be relit.
+    public bool IsSmoldering => !IsLit && _emberTimer > 0f;
 
     // Light power of each burning piece, scaled by how much of it is left,
     // so the fire dies down gradually instead of dropping when a piece burns out.
@@ -67,6 +73,8 @@ public class Fireplace : MonoBehaviour
     public event Action OnFireOut;
 
     bool _hasBurned;
+    bool _isOut;
+    float _emberTimer;
 
     void Awake()
     {
@@ -76,6 +84,13 @@ public class Fireplace : MonoBehaviour
     // Heat drops continuously as fuel burns, so the visuals follow it every frame.
     void Update()
     {
+        if (IsSmoldering)
+        {
+            _emberTimer -= Time.deltaTime;
+            if (UnityEngine.Random.value < Time.deltaTime * 6f) Juice.Emit(Juice.Burst.Embers, transform.position, 1);
+            if (_emberTimer <= 0f) GoOut();
+        }
+
         RefreshVisuals();
     }
 
@@ -110,6 +125,7 @@ public class Fireplace : MonoBehaviour
         _catching.Remove(burnable);
         _burning.Add(burnable);
         _hasBurned = true;
+        _emberTimer = 0f;
         burnable.OnConsumed += HandleConsumed;
         burnable.SettleInto(transform.position + (Vector3)settleOffset + Vector3.right * UnityEngine.Random.Range(-settleSpread, settleSpread));
         burnable.Ignite();
@@ -130,8 +146,21 @@ public class Fireplace : MonoBehaviour
         burnable.OnConsumed -= HandleConsumed;
         _burning.Remove(burnable);
 
+        if (!IsLit)
+        {
+            _emberTimer = emberTime;
+            if (emberTime <= 0f) GoOut();
+        }
         RefreshVisuals();
-        if (!IsLit) OnFireOut?.Invoke();
+    }
+
+    void GoOut()
+    {
+        if (_isOut) return;
+
+        _isOut = true;
+        _emberTimer = 0f;
+        OnFireOut?.Invoke();
     }
 
     // Single place that syncs sound, sticks sprite and flames with the fire state.
@@ -146,6 +175,7 @@ public class Fireplace : MonoBehaviour
         }
 
         if (IsLit) SetSprite(Warmth < lowLightThreshold ? lowLitSprite : litSprite);
+        else if (IsSmoldering) SetSprite(lowLitSprite);
         else SetSprite(_hasBurned ? burnedOutSprite : unlitSprite);
     }
 

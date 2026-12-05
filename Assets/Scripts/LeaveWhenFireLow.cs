@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Enemy loses sight of the camp and leaves once the fire has been low for a moment
+// Enemy loses sight of the camp and leaves once the fire has been low (or out, down to embers) for a moment
 [RequireComponent(typeof(Enemy))]
 public class LeaveWhenFireLow : MonoBehaviour
 {

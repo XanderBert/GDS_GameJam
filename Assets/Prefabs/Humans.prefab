@@ -134,5 +134,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fireplace: {fileID: 0}
-  lowHeat: 0.3
-  timeToLeave: 1
+  lowHeat: 0.01
+  timeToLeave: 1.5

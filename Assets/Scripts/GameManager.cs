@@ -2,19 +2,21 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public enum GameOverReason { Eaten, FireOut }
+public enum GameOverReason { Eaten, FireOut, Daybreak }
 
-// Owns the game's end state. Listens to everything that can lose the game and freezes it on the first one.
+// Owns the game's end state. Listens to everything that can win or lose the game and freezes it on the first one.
 public class GameManager : MonoBehaviour
 {
     [SerializeField] Fireplace fireplace;
     [SerializeField] EnemyDirector director;
+    [SerializeField] DayNightCycle dayNight;
 
     public static GameManager Instance { get; private set; }
     public static bool IsOver => Instance != null && Instance.IsGameOver;
 
     public bool IsGameOver { get; private set; }
     public GameOverReason Reason { get; private set; }
+    public bool Won => IsGameOver && Reason == GameOverReason.Daybreak;
     // Only set when the reason is Eaten.
     public Enemy Killer { get; private set; }
     // Seconds survived, frozen at game over.
@@ -26,6 +28,7 @@ public class GameManager : MonoBehaviour
     {
         fireplace = FindAnyObjectByType<Fireplace>();
         director = FindAnyObjectByType<EnemyDirector>();
+        dayNight = FindAnyObjectByType<DayNightCycle>();
     }
 
     void Awake()
@@ -35,6 +38,7 @@ public class GameManager : MonoBehaviour
 
         if (fireplace == null) fireplace = FindFirstObjectByType<Fireplace>();
         if (director == null) director = FindFirstObjectByType<EnemyDirector>();
+        if (dayNight == null) dayNight = FindFirstObjectByType<DayNightCycle>();
     }
 
     void OnDestroy()
@@ -46,12 +50,14 @@ public class GameManager : MonoBehaviour
     {
         if (fireplace != null) fireplace.OnFireOut += HandleFireOut;
         if (director != null) director.OnEnemyAttack += HandleEnemyAttack;
+        if (dayNight != null) dayNight.OnDaybreak += HandleDaybreak;
     }
 
     void OnDisable()
     {
         if (fireplace != null) fireplace.OnFireOut -= HandleFireOut;
         if (director != null) director.OnEnemyAttack -= HandleEnemyAttack;
+        if (dayNight != null) dayNight.OnDaybreak -= HandleDaybreak;
     }
 
     void Update()
@@ -62,6 +68,11 @@ public class GameManager : MonoBehaviour
     void HandleFireOut()
     {
         EndGame(GameOverReason.FireOut);
+    }
+
+    void HandleDaybreak()
+    {
+        EndGame(GameOverReason.Daybreak);
     }
 
     void HandleEnemyAttack(Enemy enemy)

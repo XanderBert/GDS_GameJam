@@ -18,7 +18,7 @@ public class LeaveWhenFireLow : MonoBehaviour
     void Awake()
     {
         _enemy = GetComponent<Enemy>();
-        if (fireplace == null) fireplace = FindFirstObjectByType<Fireplace>();
+        if (fireplace == null) fireplace = FindAnyObjectByType<Fireplace>();
     }
 
     void Update()

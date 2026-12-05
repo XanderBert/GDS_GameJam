@@ -15,12 +15,16 @@ public class Fireplace : MonoBehaviour
     [SerializeField] Sprite unlitSprite;
     [SerializeField] Sprite lowLitSprite;
     [SerializeField] Sprite litSprite;
-    [Tooltip("Below this total light power the low lit sprite is shown.")]
+    [Tooltip("Below this warmth the low lit sprite is shown.")]
     [Min(0f)] [SerializeField] float lowLightThreshold = 5f;
     [SerializeField] Sprite burnedOutSprite;
 
-    [Tooltip("Flame layers, stacked by fuel count and sized by light power.")]
+    [Tooltip("Flame layers, stacked by fuel count and sized by heat.")]
     [SerializeField] FireFlames flames;
+
+    [Header("Heat")]
+    [Tooltip("Warmth at which the fire counts as full heat (biggest flames, no cold).")]
+    [Min(0.01f)] [SerializeField] float fullWarmth = 11f;
 
     [Header("Catching")]
     [Tooltip("Seconds a released burnable must stay in the fire before it catches.")]
@@ -43,15 +47,21 @@ public class Fireplace : MonoBehaviour
     public IReadOnlyList<Burnable> Burning => _burning;
     public bool IsLit => _burning.Count > 0;
 
-    public float TotalLightPower
+    // Light power of each burning piece, scaled by how much of it is left,
+    // so the fire dies down gradually instead of dropping when a piece burns out.
+    public float Warmth
     {
         get
         {
             float total = 0f;
-            foreach (var burnable in _burning) total += burnable.LightPower;
+            foreach (var burnable in _burning)
+                total += burnable.LightPower * Mathf.Clamp01(burnable.TimeUntilConsumed / burnable.Data.burnDuration);
             return total;
         }
     }
+
+    // 0 = out, 1 = full fire. Flames and the cold vignette both follow this.
+    public float Heat => Mathf.Clamp01(Warmth / fullWarmth);
 
     public event Action<Burnable> OnFuelAdded;
     public event Action OnFireOut;
@@ -59,6 +69,12 @@ public class Fireplace : MonoBehaviour
     bool _hasBurned;
 
     void Awake()
+    {
+        RefreshVisuals();
+    }
+
+    // Heat drops continuously as fuel burns, so the visuals follow it every frame.
+    void Update()
     {
         RefreshVisuals();
     }
@@ -121,7 +137,7 @@ public class Fireplace : MonoBehaviour
     // Single place that syncs sound, sticks sprite and flames with the fire state.
     void RefreshVisuals()
     {
-        if (flames != null) flames.SetFire(_burning.Count, TotalLightPower);
+        if (flames != null) flames.SetFire(_burning.Count, Heat);
 
         if (fireLoop != null)
         {
@@ -129,7 +145,7 @@ public class Fireplace : MonoBehaviour
             else if (!IsLit) fireLoop.Stop();
         }
 
-        if (IsLit) SetSprite(TotalLightPower < lowLightThreshold ? lowLitSprite : litSprite);
+        if (IsLit) SetSprite(Warmth < lowLightThreshold ? lowLitSprite : litSprite);
         else SetSprite(_hasBurned ? burnedOutSprite : unlitSprite);
     }
 

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Stacks flame layers over the fireplace
-// Layers grow in and shrink out, and their size follows how bright the fire is.
+// Layers grow in and shrink out, and their size follows the fire's heat.
 public class FireFlames : MonoBehaviour
 {
     [SerializeField] SpriteRenderer layerTemplate;
@@ -15,8 +15,6 @@ public class FireFlames : MonoBehaviour
     [Range(0f, 1f)] [SerializeField] float outerLayerShrink = 0.25f;
 
     [Header("Size")]
-    [Tooltip("Total light power at which the flames reach max scale.")]
-    [Min(0.01f)] [SerializeField] float fullLightPower = 10f;
     [SerializeField] float minScale = 0.25f;
     [SerializeField] float maxScale = 0.45f;
     [Tooltip("Scale change per second when growing in or shrinking out.")]
@@ -55,11 +53,11 @@ public class FireFlames : MonoBehaviour
         }
     }
 
-    // Called by the Fireplace whenever the fuel changes.
-    public void SetFire(int fuelCount, float lightPower)
+    // Called by the Fireplace every frame. heat is 0..1.
+    public void SetFire(int fuelCount, float heat)
     {
         _activeCount = Mathf.Min(fuelCount, maxLayers);
-        _targetScale = Mathf.Lerp(minScale, maxScale, Mathf.Clamp01(lightPower / fullLightPower));
+        _targetScale = Mathf.Lerp(minScale, maxScale, heat);
     }
 
     // Briefly blows the flames up

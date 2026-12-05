@@ -588,6 +588,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 8dd4fc149b78a525fb0c5f887e70f4a5, type: 3}
     - target: {fileID: 2000000000000000016, guid: 71b67e134dc845e688d6e638e6c039da, type: 3}
+      propertyPath: maxScale
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2000000000000000016, guid: 71b67e134dc845e688d6e638e6c039da, type: 3}
+      propertyPath: minScale
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2000000000000000016, guid: 71b67e134dc845e688d6e638e6c039da, type: 3}
+      propertyPath: maxLayers
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2000000000000000016, guid: 71b67e134dc845e688d6e638e6c039da, type: 3}
+      propertyPath: fullLightPower
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2000000000000000016, guid: 71b67e134dc845e688d6e638e6c039da, type: 3}
       propertyPath: horizontalSpread
       value: 0.1
       objectReference: {fileID: 0}
@@ -1077,6 +1093,55 @@ MonoBehaviour:
   tossVelocity: {x: 3, y: 6}
   tossRandomness: 0.4
   tossSpin: 400
+--- !u!1 &4100000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4100000002}
+  - component: {fileID: 4100000003}
+  m_Layer: 5
+  m_Name: ColdVignette
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4100000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4100000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4100000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4100000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d0a1a09d0c260a38806219136f21fcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coldSprite: {fileID: 6060175823729801698, guid: b474aa3d51afbeddf994ce195c1b07c2, type: 3}
+  fireplace: {fileID: 0}
+  warmWarmth: 4
+  fadeSpeed: 2
+  maxAlpha: 0.1
 --- !u!1001 &5760216857194140647
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1173,3 +1238,4 @@ SceneRoots:
   - {fileID: 3100000022}
   - {fileID: 3100000032}
   - {fileID: 712918627}
+  - {fileID: 4100000002}

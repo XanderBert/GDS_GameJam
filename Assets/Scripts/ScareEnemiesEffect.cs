@@ -8,7 +8,7 @@ public class ScareEnemiesEffect : BurnEffect
 
     public override void OnIgnite(Burnable burnable)
     {
-        foreach (var enemy in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
+        foreach (var enemy in FindObjectsByType<Enemy>())
             if (System.Array.IndexOf(scares, enemy.Kind) >= 0) enemy.Repel();
     }
 }

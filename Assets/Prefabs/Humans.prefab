@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4000000000000000001}
   - component: {fileID: 2120000000000000001}
   - component: {fileID: 1140000000000000001}
+  - component: {fileID: 1140000000000000002}
   m_Layer: 0
   m_Name: Humans
   m_TagString: Untagged
@@ -109,23 +110,29 @@ MonoBehaviour:
   timeToAttack: 20
   dangerThreshold: 0.75
   retreatDuration: 1.5
+  speedWhenDark: 1
+  speedWhenBright: 1.6
   spriteRenderer: {fileID: 2120000000000000001}
   variants:
   - sprites:
     - {fileID: -7358285929368178726, guid: c51f6c7484b27ca9d8b93afeadd5d1ab, type: 3}
-    - {fileID: -168388379346252872, guid: e872f68005c932e91b8ce7f8b3013a5d, type: 3}
+    - {fileID: 295093475915789514, guid: 93aa2ec6000e7a635908c1cae9d32c65, type: 3}
     - {fileID: -7591681041526916042, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
-  - sprites:
-    - {fileID: 2315022568169219841, guid: e872f68005c932e91b8ce7f8b3013a5d, type: 3}
-    - {fileID: -1763881943522965795, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
-    - {fileID: -7591681041526916042, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
-  - sprites:
-    - {fileID: -2653462120342444952, guid: e872f68005c932e91b8ce7f8b3013a5d, type: 3}
-    - {fileID: -1763881943522965795, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
-  - sprites:
-    - {fileID: -7358285929368178726, guid: c51f6c7484b27ca9d8b93afeadd5d1ab, type: 3}
-    - {fileID: 2315022568169219841, guid: e872f68005c932e91b8ce7f8b3013a5d, type: 3}
-    - {fileID: -1763881943522965795, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
   randomFlip: 1
   minOpacity: 0.38
   maxApproachOpacity: 0.899
+--- !u!114 &1140000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50446e9cf88d47a08009cf82e3c846b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fireplace: {fileID: 0}
+  lowHeat: 0.3
+  timeToLeave: 1

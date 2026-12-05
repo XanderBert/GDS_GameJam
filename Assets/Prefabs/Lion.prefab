@@ -109,6 +109,8 @@ MonoBehaviour:
   timeToAttack: 20
   dangerThreshold: 0.75
   retreatDuration: 1.5
+  speedWhenDark: 2
+  speedWhenBright: 0.5
   spriteRenderer: {fileID: 2120000000000000001}
   variants:
   - sprites:

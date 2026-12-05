@@ -22,7 +22,7 @@ namespace Editor
             }
 
             // Show Game State
-            EditorGUILayout.LabelField("State", director.IsGameOver ? "GAME OVER" : director.IsInDanger ? "IN DANGER" : "Safe");
+            EditorGUILayout.LabelField("State", GameManager.IsOver ? $"GAME OVER ({GameManager.Instance.Reason})" : director.IsInDanger ? "IN DANGER" : "Safe");
 
             // Spawn buttons, one per enemy type
             EditorGUILayout.Space();

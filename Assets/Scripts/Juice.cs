@@ -31,6 +31,12 @@ public class Juice : MonoBehaviour
     [Range(0f, 0.5f)] [SerializeField] float pitchVariation = 0.15f;
     [Min(1)] [SerializeField] int voices = 12;
 
+    [Header("Background")]
+    [SerializeField] AudioClip ambientLoop;
+    [Range(0f, 1f)] [SerializeField] float ambientVolume = 0.6f;
+    [SerializeField] AudioClip beatLoop;
+    [Range(0f, 1f)] [SerializeField] float beatVolume = 0.4f;
+
     public static Juice Instance { get; private set; } // Singleton yayayay 
     public Material EffectMaterial => effectMaterial;
 
@@ -62,12 +68,25 @@ public class Juice : MonoBehaviour
             _voices[i].playOnAwake = false;
         }
 
+        StartLoop(ambientLoop, ambientVolume);
+        StartLoop(beatLoop, beatVolume);
+
         _sparks = CreateParticles("Sparks", new Color(1f, 0.85f, 0.3f), new Color(1f, 0.3f, 0.05f),
             lifetime: new Vector2(0.3f, 0.9f), speed: new Vector2(3f, 9f), size: new Vector2(0.04f, 0.12f), gravity: 1.2f);
         _dust = CreateParticles("Dust", new Color(0.45f, 0.38f, 0.3f, 0.8f), new Color(0.3f, 0.25f, 0.2f, 0.6f),
             lifetime: new Vector2(0.3f, 0.6f), speed: new Vector2(0.8f, 2.5f), size: new Vector2(0.1f, 0.28f), gravity: -0.05f);
         _embers = CreateParticles("Embers", new Color(1f, 0.6f, 0.15f), new Color(0.9f, 0.15f, 0.02f),
             lifetime: new Vector2(0.8f, 1.8f), speed: new Vector2(0.5f, 2.5f), size: new Vector2(0.03f, 0.08f), gravity: -0.4f);
+    }
+
+    void StartLoop(AudioClip clip, float volume)
+    {
+        if (clip == null) return;
+        var source = gameObject.AddComponent<AudioSource>();
+        source.clip = clip;
+        source.volume = volume;
+        source.loop = true;
+        source.Play();
     }
 
     void OnDestroy()
@@ -134,7 +153,7 @@ public class Juice : MonoBehaviour
         if (cameraTransform.position == _shakenPosition) cameraTransform.position -= _appliedOffset;
         cameraTransform.rotation *= Quaternion.Inverse(_appliedRotation);
 
-        float floor = director != null && director.IsInDanger && !director.IsGameOver ? dangerTrauma : 0f;
+        float floor = director != null && director.IsInDanger && !GameManager.IsOver ? dangerTrauma : 0f;
         _trauma = Mathf.Max(floor, _trauma - traumaDecay * Time.unscaledDeltaTime);
 
         float shake = _trauma * _trauma;

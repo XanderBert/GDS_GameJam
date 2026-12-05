@@ -75,10 +75,10 @@ public class FuelPile : MonoBehaviour
         burnable.Body.linearVelocity = velocity;
         burnable.Body.angularVelocity = Random.Range(-tossSpin, tossSpin);
         
-        // TODO: Make burnable Popin
-        // Add Juice: 
-        // SpawnClip
-        // Emit Dust
+        burnable.PopIn();
+
+        Juice.Play(Juice.Instance != null ? Juice.Instance.SpawnClip : null, 0.6f, burnable.Data.soundPitch);
+        Juice.Emit(Juice.Burst.Dust, transform.position, 8, Vector2.up);
 
         return burnable;
     }

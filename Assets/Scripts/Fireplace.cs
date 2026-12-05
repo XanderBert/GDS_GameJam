@@ -18,6 +18,9 @@ public class Fireplace : MonoBehaviour
     [Min(0f)] [SerializeField] float lowLightThreshold = 5f;
     [SerializeField] Sprite burnedOutSprite;
 
+    [Tooltip("Flame layers, stacked by fuel count and sized by light power.")]
+    [SerializeField] FireFlames flames;
+
 #if UNITY_EDITOR
     [Header("Debug Mode")]
     [Tooltip("Spawned into the fire by the debug button in the inspector.")]
@@ -42,9 +45,11 @@ public class Fireplace : MonoBehaviour
     public event Action<Burnable> OnFuelAdded;
     public event Action OnFireOut;
 
+    bool _hasBurned;
+
     void Awake()
     {
-        SetSprite(unlitSprite);
+        RefreshVisuals();
     }
 
     void Reset()
@@ -64,10 +69,10 @@ public class Fireplace : MonoBehaviour
         if (burnable.IsBurning || _burning.Contains(burnable)) return;
 
         _burning.Add(burnable);
-        if (fireLoop != null && !fireLoop.isPlaying) fireLoop.Play();
+        _hasBurned = true;
         burnable.OnConsumed += HandleConsumed;
         burnable.Ignite();
-        UpdateLitSprite();
+        RefreshVisuals();
 
         OnFuelAdded?.Invoke(burnable);
     }
@@ -77,20 +82,23 @@ public class Fireplace : MonoBehaviour
         burnable.OnConsumed -= HandleConsumed;
         _burning.Remove(burnable);
 
-        if (IsLit)
-        {
-            UpdateLitSprite();
-            return;
-        }
-
-        if (fireLoop != null) fireLoop.Stop();
-        SetSprite(burnedOutSprite);
-        OnFireOut?.Invoke();
+        RefreshVisuals();
+        if (!IsLit) OnFireOut?.Invoke();
     }
 
-    void UpdateLitSprite()
+    // Single place that syncs sound, sticks sprite and flames with the fire state.
+    void RefreshVisuals()
     {
-        SetSprite(TotalLightPower < lowLightThreshold ? lowLitSprite : litSprite);
+        if (flames != null) flames.SetFire(_burning.Count, TotalLightPower);
+
+        if (fireLoop != null)
+        {
+            if (IsLit && !fireLoop.isPlaying) fireLoop.Play();
+            else if (!IsLit) fireLoop.Stop();
+        }
+
+        if (IsLit) SetSprite(TotalLightPower < lowLightThreshold ? lowLitSprite : litSprite);
+        else SetSprite(_hasBurned ? burnedOutSprite : unlitSprite);
     }
 
     void SetSprite(Sprite sprite)

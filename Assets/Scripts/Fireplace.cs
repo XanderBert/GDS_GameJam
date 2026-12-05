@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// burnables that land in its trigger are ignited and tracked until consumed.
+// Burnables that come to rest in its trigger are ignited and tracked until consumed.
+// Fast ones fly or bounce straight through, so a sloppy throw can miss.
 [RequireComponent(typeof(Collider2D))]
 public class Fireplace : MonoBehaviour
 {
@@ -21,6 +22,15 @@ public class Fireplace : MonoBehaviour
     [Tooltip("Flame layers, stacked by fuel count and sized by light power.")]
     [SerializeField] FireFlames flames;
 
+    [Header("Catching")]
+    [Tooltip("Seconds a released burnable must stay in the fire before it catches.")]
+    [Min(0f)] [SerializeField] float catchTime = 0.15f;
+    [Tooltip("Burnables moving faster than this don't catch yet.")]
+    [Min(0f)] [SerializeField] float maxCatchSpeed = 6f;
+    [Tooltip("Half width of the area burning fuel settles into.")]
+    [Min(0f)] [SerializeField] float settleSpread = 0.9f;
+    [SerializeField] Vector2 settleOffset = new Vector2(0f, -0.2f);
+
 #if UNITY_EDITOR
     [Header("Debug Mode")]
     [Tooltip("Each one gets a button in the inspector that spawns it into the fire.")]
@@ -28,6 +38,7 @@ public class Fireplace : MonoBehaviour
 #endif
 
     readonly List<Burnable> _burning = new List<Burnable>();
+    readonly Dictionary<Burnable, float> _catching = new Dictionary<Burnable, float>();
 
     public IReadOnlyList<Burnable> Burning => _burning;
     public bool IsLit => _burning.Count > 0;
@@ -58,21 +69,42 @@ public class Fireplace : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerStay2D(Collider2D other)
     {
         var burnable = other.GetComponentInParent<Burnable>();
-        if (burnable != null) AddFuel(burnable);
+        if (burnable == null || burnable.IsBurning) return;
+
+        bool settling = !burnable.IsHeld && burnable.Body.linearVelocity.magnitude <= maxCatchSpeed;
+        float time = settling && _catching.TryGetValue(burnable, out float t) ? t + Time.fixedDeltaTime : 0f;
+        _catching[burnable] = time;
+
+        if (settling && time >= catchTime) AddFuel(burnable);
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        var burnable = other.GetComponentInParent<Burnable>();
+        if (burnable != null) _catching.Remove(burnable);
     }
 
     public void AddFuel(Burnable burnable)
     {
         if (burnable.IsBurning || _burning.Contains(burnable)) return;
 
+        _catching.Remove(burnable);
         _burning.Add(burnable);
         _hasBurned = true;
         burnable.OnConsumed += HandleConsumed;
+        burnable.SettleInto(transform.position + (Vector3)settleOffset + Vector3.right * UnityEngine.Random.Range(-settleSpread, settleSpread));
         burnable.Ignite();
         RefreshVisuals();
+
+        // WHOOMPH
+        if (flames != null) flames.Punch(1f);
+        Juice.Shake(0.45f);
+        Juice.HitStop(0.06f);
+        Juice.Play(Juice.Instance != null ? Juice.Instance.IgniteClip : null, 1f, burnable.Data.soundPitch);
+        Juice.Emit(Juice.Burst.Sparks, transform.position, 40, Vector2.up);
 
         OnFuelAdded?.Invoke(burnable);
     }

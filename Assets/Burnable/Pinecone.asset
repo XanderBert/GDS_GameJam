@@ -19,3 +19,10 @@ MonoBehaviour:
   lightColor: {r: 1, g: 0.65, b: 0.25, a: 1}
   effects:
   - {fileID: 11400000, guid: c08c95d61de444f98cb3c832df9e4dcb, type: 2}
+  mass: 1
+  bounciness: 0.55
+  friction: 0.4
+  linearDamping: 0.15
+  angularDamping: 0.1
+  soundPitch: 1.2
+  charredColor: {r: 0.2, g: 0.06, b: 0.02, a: 1}

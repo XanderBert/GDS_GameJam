@@ -18,3 +18,10 @@ MonoBehaviour:
   lightRange: 8
   lightColor: {r: 1, g: 0.55, b: 0.2, a: 1}
   effects: []
+  mass: 3
+  bounciness: 0.15
+  friction: 0.8
+  linearDamping: 0.1
+  angularDamping: 0.3
+  soundPitch: 0.75
+  charredColor: {r: 0.22, g: 0.07, b: 0.03, a: 1}

@@ -15,28 +15,51 @@ namespace Editor
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Debug", EditorStyles.boldLabel);
 
-            if (Application.isPlaying)
+            if (!Application.isPlaying)
             {
-                // Show Game State
-                EditorGUILayout.LabelField("State", director.IsGameOver ? "GAME OVER" : director.IsInDanger ? "IN DANGER" : "Safe");
-                
-                // Show threat level for each enemy
-                foreach (var enemy in director.Active)
-                    EditorGUILayout.LabelField(enemy.name, $"Threat {enemy.Threat:P0}{(enemy.IsRetreating ? " (retreating)" : "")}");
+                EditorGUILayout.HelpBox("Enter Play mode to use the debug buttons.", MessageType.Info);
+                return;
             }
 
-            using (new EditorGUI.DisabledScope(!Application.isPlaying))
+            // Show Game State
+            EditorGUILayout.LabelField("State", director.IsGameOver ? "GAME OVER" : director.IsInDanger ? "IN DANGER" : "Safe");
+
+            // Spawn buttons, one per enemy type
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Spawn", EditorStyles.miniBoldLabel);
+            if (GUILayout.Button("Random")) WarnIfNotSpawned(director, director.TrySpawnRandom());
+            foreach (var entry in director.Enemies)
             {
-                // Spawn Random 
-                if (GUILayout.Button("Spawn Random Enemy") && director.TrySpawnRandom() == null)
-                    Debug.LogWarning("EnemyDirector: nothing could spawn (no prefab, locked, or no free spawn point).", director);
-                
-                // Call all repell
-                if (GUILayout.Button("Repel All")) director.RepelAll();
+                if (entry.prefab == null) continue;
+                if (GUILayout.Button(entry.prefab.name)) WarnIfNotSpawned(director, director.TrySpawn(entry));
             }
 
-            if (!Application.isPlaying) EditorGUILayout.HelpBox("Enter Play mode to use the debug buttons.", MessageType.Info);
-            if (Application.isPlaying) Repaint();
+            // Active enemies with their threat and a repel button each
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField($"Active ({director.Active.Count})", EditorStyles.miniBoldLabel);
+            foreach (var enemy in director.Active)
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    string state = enemy.IsRetreating ? " (retreating)" : enemy.IsInDanger ? " DANGER" : "";
+                    EditorGUILayout.LabelField(enemy.name, $"Threat {enemy.Threat:P0}{state}");
+
+                    using (new EditorGUI.DisabledScope(enemy.IsRetreating))
+                    {
+                        if (GUILayout.Button("Repel", GUILayout.Width(60))) enemy.Repel();
+                    }
+                }
+            }
+
+            if (director.Active.Count > 1 && GUILayout.Button("Repel All")) director.RepelAll();
+
+            Repaint();
+        }
+
+        static void WarnIfNotSpawned(EnemyDirector director, Enemy spawned)
+        {
+            if (spawned == null)
+                Debug.LogWarning("EnemyDirector: nothing could spawn (no prefab, or no free spawn point).", director);
         }
     }
 }

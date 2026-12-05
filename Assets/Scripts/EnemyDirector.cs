@@ -34,6 +34,7 @@ public class EnemyDirector : MonoBehaviour
     float _elapsed;
     float _nextSpawnTime;
 
+    public IReadOnlyList<EnemySpawn> Enemies => enemies;
     public IReadOnlyList<Enemy> Active => _active;
     public bool IsGameOver { get; private set; } //TODO: Move to a gameManager?
     public bool IsInDanger
@@ -89,6 +90,12 @@ public class EnemyDirector : MonoBehaviour
         }
         
         return null;
+    }
+
+    // Spawns this type right away, ignoring its unlock time. Still needs a free spawn point.
+    public Enemy TrySpawn(EnemySpawn entry)
+    {
+        return entry.prefab != null ? Spawn(entry) : null;
     }
 
     bool CanSpawn(EnemySpawn entry)

@@ -109,9 +109,11 @@ MonoBehaviour:
   dangerThreshold: 0.75
   retreatDuration: 1.5
   spriteRenderer: {fileID: 2120000000000000001}
-  approachSprites:
-  - {fileID: -5215989326694885399, guid: 65e0184aa87c2c623acb48f502d5b629, type: 3}
-  - {fileID: -9162636054502087631, guid: 582043e3e5c6afe068ca5e477ed7facb, type: 3}
-  - {fileID: -3294934857649698407, guid: a24e1b8c9e32bb49d9687e178bab84b6, type: 3}
+  variants:
+  - sprites:
+    - {fileID: -5215989326694885399, guid: 65e0184aa87c2c623acb48f502d5b629, type: 3}
+    - {fileID: -9162636054502087631, guid: 582043e3e5c6afe068ca5e477ed7facb, type: 3}
+    - {fileID: -3294934857649698407, guid: a24e1b8c9e32bb49d9687e178bab84b6, type: 3}
+  randomFlip: 0
   minOpacity: 0.106
   maxApproachOpacity: 0.727

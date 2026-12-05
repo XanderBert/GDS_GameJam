@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-// Decides when and where every type of enemy shows up, and ends the game when one attacks.
+// Decides when and where every type of enemy shows up. The GameManager ends the game when one attacks.
 public class EnemyDirector : MonoBehaviour
 {
     [Serializable]
@@ -36,7 +36,6 @@ public class EnemyDirector : MonoBehaviour
 
     public IReadOnlyList<EnemySpawn> Enemies => enemies;
     public IReadOnlyList<Enemy> Active => _active;
-    public bool IsGameOver { get; private set; } //TODO: Move to a gameManager?
     public bool IsInDanger
     {
         get
@@ -49,7 +48,7 @@ public class EnemyDirector : MonoBehaviour
 
     public event Action<Enemy> OnEnemySpawned;
     public event Action<Enemy> OnDangerStarted;
-    public event Action<Enemy> OnGameOver;
+    public event Action<Enemy> OnEnemyAttack;
 
     void Start()
     {
@@ -58,7 +57,7 @@ public class EnemyDirector : MonoBehaviour
 
     void Update()
     {
-        if (IsGameOver) return;
+        if (GameManager.IsOver) return;
 
         _elapsed += Time.deltaTime;
         if (_elapsed < _nextSpawnTime) return;
@@ -148,12 +147,7 @@ public class EnemyDirector : MonoBehaviour
 
     void HandleAttack(Enemy enemy)
     {
-        if (IsGameOver) return;
-
-        IsGameOver = true;
-        Debug.Log($"Damn you killed by {enemy.name}", enemy);
-        OnGameOver?.Invoke(enemy);
-        Time.timeScale = 0f;
+        OnEnemyAttack?.Invoke(enemy);
     }
 
     public void RepelAll()

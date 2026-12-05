@@ -891,6 +891,10 @@ MonoBehaviour:
   spawnClip: {fileID: 0}
   pitchVariation: 0.15
   voices: 12
+  ambientLoop: {fileID: 8300000, guid: 45edd130abdc248ab86bbdc62c1f047c, type: 3}
+  ambientVolume: 0.6
+  beatLoop: {fileID: 8300000, guid: 39855839fc43a650db4967d798baa17a, type: 3}
+  beatVolume: 0.4
 --- !u!1 &3100000011
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,7 +1143,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   coldSprite: {fileID: 6060175823729801698, guid: b474aa3d51afbeddf994ce195c1b07c2, type: 3}
   fireplace: {fileID: 0}
-  warmWarmth: 4
   fadeSpeed: 2
   maxAlpha: 0.1
 --- !u!1001 &5760216857194140647
@@ -1223,6 +1226,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 632c3aea799b373429cb26c331555817, type: 3}
+--- !u!1 &5100000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5100000002}
+  - component: {fileID: 5100000003}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5100000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5100000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5100000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5100000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e573adfdaf3342a1951b9786e013988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fireplace: {fileID: 1999999999381474266}
+  director: {fileID: 2100000003}
+--- !u!114 &1999999999381474266 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2000000000000000005, guid: 71b67e134dc845e688d6e638e6c039da, type: 3}
+  m_PrefabInstance: {fileID: 1730284511}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb9edeba0ae7476e807ed117974c90df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1239,3 +1299,4 @@ SceneRoots:
   - {fileID: 3100000032}
   - {fileID: 712918627}
   - {fileID: 4100000002}
+  - {fileID: 5100000002}

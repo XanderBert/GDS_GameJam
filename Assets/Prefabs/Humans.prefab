@@ -113,19 +113,8 @@ MonoBehaviour:
   variants:
   - sprites:
     - {fileID: -7358285929368178726, guid: c51f6c7484b27ca9d8b93afeadd5d1ab, type: 3}
-    - {fileID: -168388379346252872, guid: e872f68005c932e91b8ce7f8b3013a5d, type: 3}
+    - {fileID: 295093475915789514, guid: 93aa2ec6000e7a635908c1cae9d32c65, type: 3}
     - {fileID: -7591681041526916042, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
-  - sprites:
-    - {fileID: 2315022568169219841, guid: e872f68005c932e91b8ce7f8b3013a5d, type: 3}
-    - {fileID: -1763881943522965795, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
-    - {fileID: -7591681041526916042, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
-  - sprites:
-    - {fileID: -2653462120342444952, guid: e872f68005c932e91b8ce7f8b3013a5d, type: 3}
-    - {fileID: -1763881943522965795, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
-  - sprites:
-    - {fileID: -7358285929368178726, guid: c51f6c7484b27ca9d8b93afeadd5d1ab, type: 3}
-    - {fileID: 2315022568169219841, guid: e872f68005c932e91b8ce7f8b3013a5d, type: 3}
-    - {fileID: -1763881943522965795, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
   randomFlip: 1
   minOpacity: 0.38
   maxApproachOpacity: 0.899

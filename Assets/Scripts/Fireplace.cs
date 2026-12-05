@@ -23,8 +23,8 @@ public class Fireplace : MonoBehaviour
 
 #if UNITY_EDITOR
     [Header("Debug Mode")]
-    [Tooltip("Spawned into the fire by the debug button in the inspector.")]
-    [SerializeField] Burnable debugFuelPrefab;
+    [Tooltip("Each one gets a button in the inspector that spawns it into the fire.")]
+    [SerializeField] Burnable[] debugFuelPrefabs;
 #endif
 
     readonly List<Burnable> _burning = new List<Burnable>();
@@ -107,14 +107,12 @@ public class Fireplace : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    public void DebugAddFuel()
+    public IReadOnlyList<Burnable> DebugFuelPrefabs => debugFuelPrefabs;
+
+    public void DebugAddFuel(Burnable prefab)
     {
-        if (debugFuelPrefab == null)
-        {
-            Debug.LogWarning("Fireplace: no debug fuel prefab assigned.", this);
-            return;
-        }
-        AddFuel(Instantiate(debugFuelPrefab, transform.position, Quaternion.identity));
+        if (prefab == null) return;
+        AddFuel(Instantiate(prefab, transform.position, Quaternion.identity));
     }
 #endif
 }

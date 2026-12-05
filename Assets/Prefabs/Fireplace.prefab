@@ -162,7 +162,10 @@ MonoBehaviour:
   burnedOutSprite: {fileID: -4554965263754444571, guid: c5b7e6d0f6d2a3c8ebd34478058fcde9, type: 3}
   lowLightThreshold: 5
   flames: {fileID: 2000000000000000016}
-  debugFuelPrefab: {fileID: 1140000000000000001, guid: b3e3177eb2044961976125e3d52328b0, type: 3}
+  debugFuelPrefabs:
+  - {fileID: 1140000000000000001, guid: b3e3177eb2044961976125e3d52328b0, type: 3}
+  - {fileID: 1140000000000000001, guid: 00ff4d67c51940229b9b03ec2d039025, type: 3}
+  - {fileID: 1140000000000000001, guid: 504eec0cf908472394c2ffeaf7a28144, type: 3}
 --- !u!82 &2000000000000000006
 AudioSource:
   m_ObjectHideFlags: 0

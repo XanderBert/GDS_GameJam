@@ -1,0 +1,1081 @@
+fileFormatVersion: 2
+guid: f559dc61cb0d97c498fcdd2c0f2e9105
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8444524561343231686
+    second: Sparkles1_0
+  - first:
+      213: -8635726018223661209
+    second: Sparkles1_1
+  - first:
+      213: -3965272702532034596
+    second: Sparkles1_2
+  - first:
+      213: -3411011081913122858
+    second: Sparkles1_3
+  - first:
+      213: -7524320050164865654
+    second: Sparkles1_4
+  - first:
+      213: 6396347712924838455
+    second: Sparkles1_5
+  - first:
+      213: -2883312823544195217
+    second: Sparkles1_6
+  - first:
+      213: -8162923364935313478
+    second: Sparkles1_7
+  - first:
+      213: 4151792378373322355
+    second: Sparkles1_8
+  - first:
+      213: -3593721722511037420
+    second: Sparkles1_9
+  - first:
+      213: 3540281519886324653
+    second: Sparkles1_10
+  - first:
+      213: -224923624513250477
+    second: Sparkles1_11
+  - first:
+      213: -9017761021299070982
+    second: Sparkles1_12
+  - first:
+      213: 2033929243445023864
+    second: Sparkles1_13
+  - first:
+      213: -6976034039747838662
+    second: Sparkles1_14
+  - first:
+      213: -5681469986407635882
+    second: Sparkles1_15
+  - first:
+      213: -7053383066418925819
+    second: Sparkles1_16
+  - first:
+      213: 8054957886017597721
+    second: Sparkles1_17
+  - first:
+      213: -3662751007868216149
+    second: Sparkles1_18
+  - first:
+      213: -3521653089953067704
+    second: Sparkles1_19
+  - first:
+      213: -3131543335087945365
+    second: Sparkles1_20
+  - first:
+      213: 4963045156442236041
+    second: Sparkles1_21
+  - first:
+      213: 2073817741392743963
+    second: Sparkles1_22
+  - first:
+      213: 7547965355411630507
+    second: Sparkles1_23
+  - first:
+      213: 2040429766780910520
+    second: Sparkles1_24
+  - first:
+      213: 753219665067019662
+    second: Sparkles1_25
+  - first:
+      213: 2607030315483023597
+    second: Sparkles1_26
+  - first:
+      213: -6619920377245166661
+    second: Sparkles1_27
+  - first:
+      213: 2762469277452388057
+    second: Sparkles1_28
+  - first:
+      213: -1306349163493818322
+    second: Sparkles1_29
+  - first:
+      213: -2189384123495884199
+    second: Sparkles1_30
+  - first:
+      213: 1185476608806429146
+    second: Sparkles1_31
+  - first:
+      213: 6994803983587640243
+    second: Sparkles1_32
+  - first:
+      213: -118654384224217149
+    second: Sparkles1_33
+  - first:
+      213: 2069513921581603152
+    second: Sparkles1_34
+  - first:
+      213: 6683648425558806489
+    second: Sparkles1_35
+  - first:
+      213: -7665937421682333001
+    second: Sparkles1_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sparkles1_0
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 1285
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c6bce7f85af03570800000000000000
+      internalID: 8444524561343231686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_1
+      rect:
+        serializedVersion: 2
+        x: 1741
+        y: 1259
+        width: 39
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f1e22c0fcb72880800000000000000
+      internalID: -8635726018223661209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_2
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 1293
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf56086c7588f8c0800000000000000
+      internalID: -3965272702532034596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_3
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 1246
+        width: 29
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dfb5a94e77a9a0d0800000000000000
+      internalID: -3411011081913122858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_4
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 1267
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85e299a7ce349790800000000000000
+      internalID: -7524320050164865654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_5
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 1032
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a64c80b5464c850800000000000000
+      internalID: 6396347712924838455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_6
+      rect:
+        serializedVersion: 2
+        x: 1785
+        y: 1042
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67d150734a6cf7d0800000000000000
+      internalID: -2883312823544195217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_7
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1023
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab75b48d27877be80800000000000000
+      internalID: -8162923364935313478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_8
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 987
+        width: 44
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 376bd16cb212e9930800000000000000
+      internalID: 4151792378373322355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_9
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 977
+        width: 38
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41cef1c3229802ec0800000000000000
+      internalID: -3593721722511037420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_10
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1004
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da354bdf84b912130800000000000000
+      internalID: 3540281519886324653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_11
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 970
+        width: 69
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b5b4bb729e0ecf0800000000000000
+      internalID: -224923624513250477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_12
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 981
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af7ea18112a7ad280800000000000000
+      internalID: -9017761021299070982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_13
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 969
+        width: 60
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874d1d5eed7f93c10800000000000000
+      internalID: 2033929243445023864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_14
+      rect:
+        serializedVersion: 2
+        x: 1801
+        y: 973
+        width: 42
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3dfbcf5006203f90800000000000000
+      internalID: -6976034039747838662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_15
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 958
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 654212a262d5721b0800000000000000
+      internalID: -5681469986407635882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_16
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 752
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f2855b8795d1e90800000000000000
+      internalID: -7053383066418925819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_17
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 758
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9117fc43585f8cf60800000000000000
+      internalID: 8054957886017597721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_18
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 758
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac9f4b4d5b4b2dc0800000000000000
+      internalID: -3662751007868216149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_19
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 750
+        width: 42
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84dc0375c23902fc0800000000000000
+      internalID: -3521653089953067704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_20
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 758
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b694759ade58a84d0800000000000000
+      internalID: -3131543335087945365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_21
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 767
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98466f1464740e440800000000000000
+      internalID: 4963045156442236041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_22
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 757
+        width: 47
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e0e9c8f3ea7cc10800000000000000
+      internalID: 2073817741392743963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_23
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 695
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9e34aff72cfb860800000000000000
+      internalID: 7547965355411630507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_24
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 702
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bbfb1eef00115c10800000000000000
+      internalID: 2040429766780910520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_25
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 692
+        width: 41
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d882e6b49f37a00800000000000000
+      internalID: 753219665067019662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_26
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 684
+        width: 54
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de84a0162480e2420800000000000000
+      internalID: 2607030315483023597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_27
+      rect:
+        serializedVersion: 2
+        x: 1867
+        y: 709
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb39ee0ad715124a0800000000000000
+      internalID: -6619920377245166661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_28
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 654
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d6ca71fb23465620800000000000000
+      internalID: 2762469277452388057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_29
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 667
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20825d6b5aeedde0800000000000000
+      internalID: -1306349163493818322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_30
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 661
+        width: 29
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ad5225dbebd91e0800000000000000
+      internalID: -2189384123495884199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_31
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 461
+        width: 55
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1217dd1b8a37010800000000000000
+      internalID: 1185476608806429146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_32
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 485
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b38a3bb929821160800000000000000
+      internalID: 6994803983587640243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_33
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 383
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c7d54957747a5ef0800000000000000
+      internalID: -118654384224217149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_34
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 375
+        width: 29
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 059d89962f368bc10800000000000000
+      internalID: 2069513921581603152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_35
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 368
+        width: 38
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df0801e4d611cc50800000000000000
+      internalID: 6683648425558806489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkles1_36
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 382
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba2046e78e1d9590800000000000000
+      internalID: -7665937421682333001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Sparkles1_0: 8444524561343231686
+      Sparkles1_1: -8635726018223661209
+      Sparkles1_10: 3540281519886324653
+      Sparkles1_11: -224923624513250477
+      Sparkles1_12: -9017761021299070982
+      Sparkles1_13: 2033929243445023864
+      Sparkles1_14: -6976034039747838662
+      Sparkles1_15: -5681469986407635882
+      Sparkles1_16: -7053383066418925819
+      Sparkles1_17: 8054957886017597721
+      Sparkles1_18: -3662751007868216149
+      Sparkles1_19: -3521653089953067704
+      Sparkles1_2: -3965272702532034596
+      Sparkles1_20: -3131543335087945365
+      Sparkles1_21: 4963045156442236041
+      Sparkles1_22: 2073817741392743963
+      Sparkles1_23: 7547965355411630507
+      Sparkles1_24: 2040429766780910520
+      Sparkles1_25: 753219665067019662
+      Sparkles1_26: 2607030315483023597
+      Sparkles1_27: -6619920377245166661
+      Sparkles1_28: 2762469277452388057
+      Sparkles1_29: -1306349163493818322
+      Sparkles1_3: -3411011081913122858
+      Sparkles1_30: -2189384123495884199
+      Sparkles1_31: 1185476608806429146
+      Sparkles1_32: 6994803983587640243
+      Sparkles1_33: -118654384224217149
+      Sparkles1_34: 2069513921581603152
+      Sparkles1_35: 6683648425558806489
+      Sparkles1_36: -7665937421682333001
+      Sparkles1_4: -7524320050164865654
+      Sparkles1_5: 6396347712924838455
+      Sparkles1_6: -2883312823544195217
+      Sparkles1_7: -8162923364935313478
+      Sparkles1_8: 4151792378373322355
+      Sparkles1_9: -3593721722511037420
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,10 +1,15 @@
 using System;
 using UnityEngine;
 
+public enum EnemyKind { Lion, Humans }
+
 // Base for any lurker. Threat creeps from 0 to 1
 // past the danger threshold the player must react, at 1 the enemy attacks.
 public abstract class Enemy : MonoBehaviour
 {
+    [Tooltip("Lets effects pick out which enemies they work on.")]
+    [SerializeField] EnemyKind kind;
+
     [Tooltip("Seconds it takes to go from just spawned to attacking.")]
     [Min(0.1f)] [SerializeField] float timeToAttack = 20f;
 
@@ -14,6 +19,7 @@ public abstract class Enemy : MonoBehaviour
     [Tooltip("Seconds it takes to fully retreat after being repelled.")]
     [Min(0.1f)] [SerializeField] float retreatDuration = 1.5f;
 
+    public EnemyKind Kind => kind;
     public float Threat { get; private set; }
     public bool IsInDanger => !IsRetreating && Threat >= dangerThreshold;
     public bool IsRetreating { get; private set; }

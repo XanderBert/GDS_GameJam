@@ -19,6 +19,13 @@ public abstract class Enemy : MonoBehaviour
     [Tooltip("Seconds it takes to fully retreat after being repelled.")]
     [Min(0.1f)] [SerializeField] float retreatDuration = 1.5f;
 
+    [Header("Fire")]
+    [Tooltip("Approach speed multiplier while the fire is out.")]
+    [Min(0f)] [SerializeField] float speedWhenDark = 1f;
+
+    [Tooltip("Approach speed multiplier while the fire is at full heat.")]
+    [Min(0f)] [SerializeField] float speedWhenBright = 1f;
+
     public EnemyKind Kind => kind;
     public float Threat { get; private set; }
     public bool IsInDanger => !IsRetreating && Threat >= dangerThreshold;
@@ -32,9 +39,14 @@ public abstract class Enemy : MonoBehaviour
 
     bool _wasInDanger;
     bool _hasAttacked;
+    Fireplace _fireplace;
+
+    // How fast threat builds right now, following the fire's heat.
+    public float ApproachSpeed => _fireplace != null ? Mathf.Lerp(speedWhenDark, speedWhenBright, _fireplace.Heat) : 1f;
 
     protected virtual void Start()
     {
+        _fireplace = FindAnyObjectByType<Fireplace>();
         ThreatChanged();
     }
 
@@ -59,7 +71,7 @@ public abstract class Enemy : MonoBehaviour
         else
         {   
             // Increase Threat count
-            Threat = Mathf.Min(1f, Threat + Time.deltaTime / timeToAttack);
+            Threat = Mathf.Min(1f, Threat + Time.deltaTime * ApproachSpeed / timeToAttack);
         }
 
         ThreatChanged();

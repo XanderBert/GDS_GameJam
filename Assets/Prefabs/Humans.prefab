@@ -105,6 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5984b732689d05dcf963b6b2d012dc46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  kind: 1
   timeToAttack: 20
   dangerThreshold: 0.75
   retreatDuration: 1.5

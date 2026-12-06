@@ -13,9 +13,13 @@ public class DayNightCycle : MonoBehaviour
     [Tooltip("Point in the sky clip (0-1) that counts as day.")]
     [Range(0f, 1f)] [SerializeField] float dayAt = 1f;
 
+    [Tooltip("Full screen picture shown when you survive until daybreak.")]
+    [SerializeField] Sprite daybreakScreen;
+
     // 0 at nightfall, 1 at daybreak.
     public float Progress { get; private set; }
     public bool IsDay { get; private set; }
+    public Sprite DaybreakScreen => daybreakScreen;
 
     public event Action OnDaybreak;
 

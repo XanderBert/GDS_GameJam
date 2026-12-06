@@ -163,3 +163,4 @@ MonoBehaviour:
   sky: {fileID: 8065635726023013844}
   nightDuration: 90
   dayAt: 1
+  daybreakScreen: {fileID: 4846896553144377880, guid: 80feb0a7a5b5f06cba341d9e299ebecf, type: 3}

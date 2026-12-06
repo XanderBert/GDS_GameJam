@@ -157,6 +157,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fireLoop: {fileID: 2000000000000000006}
+  starterFuel: {fileID: 1140000000000000001, guid: b3e3177eb2044961976125e3d52328b0, type: 3}
+  fireOutScreen: {fileID: 3161842345059722650, guid: 56bbae0401380a8b189fb30fb104f2f6, type: 3}
   spriteRenderer: {fileID: 2000000000000000003}
   unlitSprite: {fileID: 6650738528677379693, guid: c5b7e6d0f6d2a3c8ebd34478058fcde9, type: 3}
   lowLitSprite: {fileID: -3301283709267967565, guid: c5b7e6d0f6d2a3c8ebd34478058fcde9, type: 3}

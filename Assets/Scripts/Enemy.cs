@@ -25,6 +25,10 @@ public abstract class Enemy : MonoBehaviour
     [Tooltip("Played when this enemy gets you.")]
     [SerializeField] AudioClip attackClip;
 
+    [Tooltip("Played when this enemy gets dangerously close, to warn the player. Fades out if it is driven off.")]
+    [SerializeField] AudioClip dangerClip;
+    [Range(0f, 1f)] [SerializeField] float dangerVolume = 1f;
+
     [Tooltip("Lose sound played with the death screen.")]
     [SerializeField] AudioClip deathSound;
 
@@ -50,6 +54,7 @@ public abstract class Enemy : MonoBehaviour
 
     bool _wasInDanger;
     bool _hasAttacked;
+    AudioSource _dangerSource;
     Fireplace _fireplace;
 
     // How fast threat builds right now, following the fire's heat.
@@ -66,10 +71,18 @@ public abstract class Enemy : MonoBehaviour
         // Game should've ended here
         if (_hasAttacked) return;
 
+        // Let the win/loss sound play on its own.
+        if (GameManager.IsOver)
+        {
+            if (_dangerSource != null && _dangerSource.isPlaying) _dangerSource.Stop();
+            return;
+        }
+
         // Update for retreat animations + destroy
         if (IsRetreating)
         {
             Threat -= Time.deltaTime / retreatDuration;
+            if (_dangerSource != null) _dangerSource.volume = Mathf.MoveTowards(_dangerSource.volume, 0f, Time.deltaTime * 2f);
             if (Threat <= 0f)
             {
                 Threat = 0f;
@@ -87,7 +100,11 @@ public abstract class Enemy : MonoBehaviour
 
         ThreatChanged();
 
-        if (IsInDanger && !_wasInDanger) OnDangerStarted?.Invoke(this);
+        if (IsInDanger && !_wasInDanger)
+        {
+            PlayDangerSound();
+            OnDangerStarted?.Invoke(this);
+        }
         _wasInDanger = IsInDanger;
 
         if (Threat >= 1f) Attack();
@@ -105,8 +122,19 @@ public abstract class Enemy : MonoBehaviour
     void Attack()
     {
         _hasAttacked = true;
+        if (_dangerSource != null) _dangerSource.Stop();
         Juice.Play(attackClip);
         OnAttack?.Invoke(this);
+    }
+
+    void PlayDangerSound()
+    {
+        if (dangerClip == null) return;
+
+        if (_dangerSource == null) _dangerSource = gameObject.AddComponent<AudioSource>();
+        _dangerSource.clip = dangerClip;
+        _dangerSource.volume = dangerVolume;
+        _dangerSource.Play();
     }
 
     // Update visuals to match Threat / IsInDanger.

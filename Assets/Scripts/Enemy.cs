@@ -54,7 +54,8 @@ public abstract class Enemy : MonoBehaviour
 
     bool _wasInDanger;
     bool _hasAttacked;
-    AudioSource _dangerSource;
+    // Everything this enemy says plays here, so it can fade out when driven off.
+    AudioSource _voice;
     Fireplace _fireplace;
 
     // How fast threat builds right now, following the fire's heat.
@@ -74,7 +75,7 @@ public abstract class Enemy : MonoBehaviour
         // Let the win/loss sound play on its own.
         if (GameManager.IsOver)
         {
-            if (_dangerSource != null && _dangerSource.isPlaying) _dangerSource.Stop();
+            if (_voice != null && _voice.isPlaying) _voice.Stop();
             return;
         }
 
@@ -82,7 +83,7 @@ public abstract class Enemy : MonoBehaviour
         if (IsRetreating)
         {
             Threat -= Time.deltaTime / retreatDuration;
-            if (_dangerSource != null) _dangerSource.volume = Mathf.MoveTowards(_dangerSource.volume, 0f, Time.deltaTime * 2f);
+            if (_voice != null) _voice.volume = Mathf.MoveTowards(_voice.volume, 0f, Time.deltaTime * 2f);
             if (Threat <= 0f)
             {
                 Threat = 0f;
@@ -102,7 +103,7 @@ public abstract class Enemy : MonoBehaviour
 
         if (IsInDanger && !_wasInDanger)
         {
-            PlayDangerSound();
+            PlayVoice(dangerClip, dangerVolume);
             OnDangerStarted?.Invoke(this);
         }
         _wasInDanger = IsInDanger;
@@ -122,19 +123,18 @@ public abstract class Enemy : MonoBehaviour
     void Attack()
     {
         _hasAttacked = true;
-        if (_dangerSource != null) _dangerSource.Stop();
+        if (_voice != null) _voice.Stop();
         Juice.Play(attackClip);
         OnAttack?.Invoke(this);
     }
 
-    void PlayDangerSound()
+    // Overlapping is fine (one stage's sound can ring into the next), they all fade out together on retreat.
+    protected void PlayVoice(AudioClip clip, float volume)
     {
-        if (dangerClip == null) return;
+        if (clip == null || IsRetreating) return;
 
-        if (_dangerSource == null) _dangerSource = gameObject.AddComponent<AudioSource>();
-        _dangerSource.clip = dangerClip;
-        _dangerSource.volume = dangerVolume;
-        _dangerSource.Play();
+        if (_voice == null) _voice = gameObject.AddComponent<AudioSource>();
+        _voice.PlayOneShot(clip, volume);
     }
 
     // Update visuals to match Threat / IsInDanger.

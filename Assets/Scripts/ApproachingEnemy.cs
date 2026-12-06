@@ -26,6 +26,11 @@ public class ApproachingEnemy : Enemy
     [Tooltip("Opacity just before the danger phase. Danger is always fully opaque.")]
     [Range(0f, 1f)] [SerializeField] float maxApproachOpacity = 0.6f;
 
+    [Header("Approach Sounds")]
+    [Tooltip("Played as it reaches each approach sprite, far to close (same order as the sprites).")]
+    [SerializeField] AudioClip[] stageClips;
+    [Range(0f, 1f)] [SerializeField] float stageVolume = 1f;
+
     [Header("Steps")]
     [Tooltip("Footsteps heard while approaching, a random one each step. Leave empty for a silent approach.")]
     [SerializeField] AudioClip[] stepClips;
@@ -37,6 +42,7 @@ public class ApproachingEnemy : Enemy
     [SerializeField] Vector2 stepVolume = new Vector2(0.55f, 1f);
 
     Sprite[] _approachSprites;
+    int _stage = -1;
     float _nextStep;
 
     void Reset()
@@ -96,5 +102,12 @@ public class ApproachingEnemy : Enemy
             : Mathf.Min(Mathf.FloorToInt(approach * last), last - 1);
 
         if (_approachSprites[index] != null) spriteRenderer.sprite = _approachSprites[index];
+
+        // Only when coming closer, not when backing off again.
+        if (index > _stage)
+        {
+            _stage = index;
+            if (stageClips != null && index < stageClips.Length) PlayVoice(stageClips[index], stageVolume);
+        }
     }
 }

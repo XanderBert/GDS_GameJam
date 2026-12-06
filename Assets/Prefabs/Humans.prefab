@@ -110,7 +110,6 @@ MonoBehaviour:
   timeToAttack: 20
   dangerThreshold: 0.75
   retreatDuration: 1.5
-  dangerClip: {fileID: 8300000, guid: 8773136acf7246848a07956f18ec5525, type: 3}
   deathSound: {fileID: 8300000, guid: 82424c8234da9e42984a9f783c30411f, type: 3}
   deathScreen: {fileID: 8244449892670243276, guid: 57b969be9b8720ae0b958dbd7c5b3607, type: 3}
   speedWhenDark: 1
@@ -124,6 +123,10 @@ MonoBehaviour:
   randomFlip: 1
   minOpacity: 1
   maxApproachOpacity: 1
+  stageClips:
+  - {fileID: 8300000, guid: f33e347149dc18aebb3e247982b64428, type: 3}
+  - {fileID: 8300000, guid: 44a361a8ffbaf1e6cb6c4cee7ede87f4, type: 3}
+  - {fileID: 8300000, guid: 65a37847a672457ea98e96f254f26f7a, type: 3}
   stepClips:
   - {fileID: 8300000, guid: db06017aaaec08b4a9ee70f97dc59e31, type: 3}
   - {fileID: 8300000, guid: 7a8536bdf6c07934dac8149c82e19c08, type: 3}

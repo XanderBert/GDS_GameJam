@@ -34,7 +34,7 @@ public class ApproachingEnemy : Enemy
     [SerializeField] Vector2 stepInterval = new Vector2(2.5f, 0.5f);
 
     [Tooltip("Step volume when just spawned, and when about to attack.")]
-    [SerializeField] Vector2 stepVolume = new Vector2(0.15f, 1f);
+    [SerializeField] Vector2 stepVolume = new Vector2(0.35f, 1f);
 
     Sprite[] _approachSprites;
     float _nextStep;

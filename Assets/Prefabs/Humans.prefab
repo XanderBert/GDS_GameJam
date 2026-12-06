@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -15
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 295093475915789514, guid: 93aa2ec6000e7a635908c1cae9d32c65, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 93aa2ec6000e7a635908c1cae9d32c65, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -116,9 +116,9 @@ MonoBehaviour:
   spriteRenderer: {fileID: 2120000000000000001}
   variants:
   - sprites:
-    - {fileID: -7358285929368178726, guid: c51f6c7484b27ca9d8b93afeadd5d1ab, type: 3}
-    - {fileID: 295093475915789514, guid: 93aa2ec6000e7a635908c1cae9d32c65, type: 3}
-    - {fileID: -7591681041526916042, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
+    - {fileID: 21300000, guid: c51f6c7484b27ca9d8b93afeadd5d1ab, type: 3}
+    - {fileID: 21300000, guid: 93aa2ec6000e7a635908c1cae9d32c65, type: 3}
+    - {fileID: 21300000, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
   randomFlip: 1
   minOpacity: 1
   maxApproachOpacity: 1

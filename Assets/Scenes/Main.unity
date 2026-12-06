@@ -891,8 +891,8 @@ MonoBehaviour:
   grabClip: {fileID: 8300000, guid: f8e84c850dbb2bbc79d2fdca21b4f802, type: 3}
   throwClip: {fileID: 8300000, guid: ea3a059400ee101c8a610ed19779f83f, type: 3}
   impactClip: {fileID: 8300000, guid: a79034c59155172059571975ea37c1d0, type: 3}
-  igniteClip: {fileID: 0}
-  spawnClip: {fileID: 0}
+  igniteClip: {fileID: 8300000, guid: 253df8b425c8aa84b93ce0771cbd6031, type: 3}
+  spawnClip: {fileID: 8300000, guid: f8e84c850dbb2bbc79d2fdca21b4f802, type: 3}
   pitchVariation: 0.15
   voices: 12
   ambientLoop: {fileID: 8300000, guid: 45edd130abdc248ab86bbdc62c1f047c, type: 3}

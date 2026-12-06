@@ -119,8 +119,8 @@ MonoBehaviour:
     - {fileID: 295093475915789514, guid: 93aa2ec6000e7a635908c1cae9d32c65, type: 3}
     - {fileID: -7591681041526916042, guid: 4d7112ac3b8ff196eab719a9ba6123ac, type: 3}
   randomFlip: 1
-  minOpacity: 0.38
-  maxApproachOpacity: 0.899
+  minOpacity: 1
+  maxApproachOpacity: 1
 --- !u!114 &1140000000000000002
 MonoBehaviour:
   m_ObjectHideFlags: 0

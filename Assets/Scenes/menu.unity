@@ -541,6 +541,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   gameScene: Main
+  music: {fileID: 8300000, guid: 43d4862c25ef9704ca6846d0c1a8467a, type: 3}
+  musicVolume: 0.5
 --- !u!1 &842343628
 GameObject:
   m_ObjectHideFlags: 0

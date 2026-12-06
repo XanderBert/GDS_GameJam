@@ -122,3 +122,9 @@ MonoBehaviour:
   randomFlip: 0
   minOpacity: 1
   maxApproachOpacity: 1
+  stepClips:
+  - {fileID: 8300000, guid: 38176e29691a1737a8a568729eb1f029, type: 3}
+  - {fileID: 8300000, guid: 24a04c33db0674dc5932208df6bb8323, type: 3}
+  - {fileID: 8300000, guid: 0713db1227ff907dd827cde1ab158c9e, type: 3}
+  stepInterval: {x: 2.5, y: 0.6}
+  stepVolume: {x: 0.25, y: 0.8}

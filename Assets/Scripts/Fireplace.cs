@@ -11,6 +11,13 @@ public class Fireplace : MonoBehaviour
     [Tooltip("Looping fire sound, plays while the fire is lit.")]
     [SerializeField] AudioSource fireLoop;
 
+    [Tooltip("Bigger fire loops, smallest first. Each fades in on top of the base loop as the fire gets hotter.")]
+    [SerializeField] AudioClip[] heatLoops;
+    [Range(0f, 1f)] [SerializeField] float heatLoopVolume = 0.7f;
+
+    [Tooltip("Played when the last fuel burns out and the fire drops to embers.")]
+    [SerializeField] AudioClip extinguishClip;
+
     [Header("Sprites")]
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] Sprite unlitSprite;
@@ -101,8 +108,25 @@ public class Fireplace : MonoBehaviour
     float _emberTimer;
     float _emberPhase;
 
+    readonly List<AudioSource> _heatSources = new List<AudioSource>();
+
     void Awake()
     {
+        if (heatLoops != null)
+        {
+            foreach (var clip in heatLoops)
+            {
+                if (clip == null) continue;
+                var source = gameObject.AddComponent<AudioSource>();
+                source.clip = clip;
+                source.loop = true;
+                source.volume = 0f;
+                source.playOnAwake = false;
+                source.Play();
+                _heatSources.Add(source);
+            }
+        }
+
         RefreshVisuals();
     }
 
@@ -191,7 +215,7 @@ public class Fireplace : MonoBehaviour
         if (flames != null) flames.Punch(1f);
         Juice.Shake(0.45f);
         Juice.HitStop(0.06f);
-        Juice.Play(Juice.Instance != null ? Juice.Instance.IgniteClip : null, 1f, burnable.Data.soundPitch);
+        burnable.Data.PlaySound(burnable.Data.igniteClips, Juice.Instance != null ? Juice.Instance.IgniteClip : null, 1f);
         Juice.Emit(Juice.Burst.Sparks, transform.position, 40, Vector2.up);
 
         OnFuelAdded?.Invoke(burnable);
@@ -204,6 +228,7 @@ public class Fireplace : MonoBehaviour
 
         if (!IsLit)
         {
+            Juice.Play(extinguishClip);
             _emberTimer = emberTime;
             _emberPhase = 0f;
             if (emberTime <= 0f) GoOut();
@@ -230,6 +255,7 @@ public class Fireplace : MonoBehaviour
             if (IsLit && !fireLoop.isPlaying) fireLoop.Play();
             else if (!IsLit) fireLoop.Stop();
         }
+        UpdateHeatLoops();
 
         if (IsSmoldering)
         {
@@ -240,6 +266,19 @@ public class Fireplace : MonoBehaviour
         SetColor(Color.white);
         if (IsLit) SetSprite(Warmth < lowLightThreshold ? lowLitSprite : litSprite);
         else SetSprite(_hasBurned ? burnedOutSprite : unlitSprite);
+    }
+
+    // Each bigger loop fades in over its own slice of the heat range, so a roaring fire sounds roaring.
+    void UpdateHeatLoops()
+    {
+        int count = _heatSources.Count;
+        for (int i = 0; i < count; i++)
+        {
+            float start = (i + 1f) / (count + 1f);
+            float end = Mathf.Min(1f, start + 0.3f);
+            float target = Mathf.InverseLerp(start, end, Heat) * heatLoopVolume;
+            _heatSources[i].volume = Mathf.MoveTowards(_heatSources[i].volume, target, Time.deltaTime);
+        }
     }
 
     // 0 right after going out, 1 when the embers are about to die.

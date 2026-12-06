@@ -26,3 +26,17 @@ MonoBehaviour:
   soundPitch: 1.4
   charredColor: {r: 0.15, g: 0.1, b: 0.04, a: 1}
   trailParticle: {fileID: -7609486996209228562, guid: 0d273781222cffc4997fd9989dc8b61f, type: 3}
+  grabClips:
+  - {fileID: 8300000, guid: 7d6e6db4547773d42b833a0c320f3691, type: 3}
+  - {fileID: 8300000, guid: 1c603401ed79a8344878617e8363b85c, type: 3}
+  throwClips:
+  - {fileID: 8300000, guid: c8247c2533bdeca48b7d3bb0308f5fab, type: 3}
+  - {fileID: 8300000, guid: 6c3a6cb343286684cabc54cd132f4872, type: 3}
+  - {fileID: 8300000, guid: ade23f52299bb9740b7c5c7c4b9ce76d, type: 3}
+  impactClips:
+  - {fileID: 8300000, guid: 479a09551b6628d4a9cc740e6af200a0, type: 3}
+  - {fileID: 8300000, guid: 309c57979860844498f39a641652f6b7, type: 3}
+  igniteClips:
+  - {fileID: 8300000, guid: e0e3aeb42f66f829ea177aeb8cb4f9e3, type: 3}
+  spawnClips:
+  - {fileID: 8300000, guid: 95001940028b4e7293cbeca8e8d0b881, type: 3}

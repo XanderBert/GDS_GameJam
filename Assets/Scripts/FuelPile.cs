@@ -82,7 +82,7 @@ public class FuelPile : MonoBehaviour
         
         burnable.PopIn();
 
-        Juice.Play(Juice.Instance != null ? Juice.Instance.SpawnClip : null, 0.6f, burnable.Data.soundPitch);
+        burnable.Data.PlaySound(burnable.Data.spawnClips, Juice.Instance != null ? Juice.Instance.SpawnClip : null, 0.6f);
         Juice.Emit(Juice.Burst.Dust, transform.position, 8, Vector2.up);
 
         return burnable;

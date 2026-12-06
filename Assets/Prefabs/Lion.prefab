@@ -127,9 +127,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e0306db769a27672bb7132b56a7968c2, type: 3}
   - {fileID: 8300000, guid: b4f2387e7ba9ea9f6b0d77ab93b5452a, type: 3}
   - {fileID: 8300000, guid: f41c35c505395a1d2bd1555d27918d5d, type: 3}
-  stepClips:
-  - {fileID: 8300000, guid: 38176e29691a1737a8a568729eb1f029, type: 3}
-  - {fileID: 8300000, guid: 24a04c33db0674dc5932208df6bb8323, type: 3}
-  - {fileID: 8300000, guid: 0713db1227ff907dd827cde1ab158c9e, type: 3}
+  stepClips: []
   stepInterval: {x: 2.5, y: 0.35}
   stepVolume: {x: 0.45, y: 1}

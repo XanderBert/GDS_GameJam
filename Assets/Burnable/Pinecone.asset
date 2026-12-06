@@ -29,15 +29,16 @@ MonoBehaviour:
   trailParticle: {fileID: -576354014268724891, guid: 0d273781222cffc4997fd9989dc8b61f, type: 3}
   burningSparkle: {fileID: 1880707397402530649, guid: 593b2c6bde69280419cd27ee53c9aa52, type: 3}
   grabClips:
-  - {fileID: 8300000, guid: f8e84c850dbb2bbc79d2fdca21b4f802, type: 3}
+  - {fileID: 8300000, guid: d2bd5bda35484587be0c134447ac1ded, type: 3}
+  - {fileID: 8300000, guid: 3325a10d007448f8905120cb1ec13b58, type: 3}
   throwClips:
   - {fileID: 8300000, guid: c8247c2533bdeca48b7d3bb0308f5fab, type: 3}
   - {fileID: 8300000, guid: 6c3a6cb343286684cabc54cd132f4872, type: 3}
   - {fileID: 8300000, guid: ade23f52299bb9740b7c5c7c4b9ce76d, type: 3}
   impactClips:
-  - {fileID: 8300000, guid: a79034c59155172059571975ea37c1d0, type: 3}
-  - {fileID: 8300000, guid: ea3a059400ee101c8a610ed19779f83f, type: 3}
+  - {fileID: 8300000, guid: 22eb402aac8c494e8e2b0288dc7ceed8, type: 3}
+  - {fileID: 8300000, guid: 160baeb297e14f7baeec0215fd768662, type: 3}
   igniteClips:
-  - {fileID: 8300000, guid: c94ab62f0588c1549af2793360ff09f8, type: 3}
+  - {fileID: 8300000, guid: c35bd6016e1247aa93a66b3563de1ea7, type: 3}
   spawnClips:
-  - {fileID: 8300000, guid: ade2401ca36d49469b919db98d3f3e75, type: 3}
+  - {fileID: 8300000, guid: 67fcd52d78bd4b1c8aa35074890cd2c0, type: 3}

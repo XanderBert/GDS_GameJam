@@ -26,7 +26,18 @@ public class ApproachingEnemy : Enemy
     [Tooltip("Opacity just before the danger phase. Danger is always fully opaque.")]
     [Range(0f, 1f)] [SerializeField] float maxApproachOpacity = 0.6f;
 
+    [Header("Steps")]
+    [Tooltip("Footsteps heard while approaching, a random one each step. Leave empty for a silent approach.")]
+    [SerializeField] AudioClip[] stepClips;
+
+    [Tooltip("Seconds between steps when just spawned, and when about to attack.")]
+    [SerializeField] Vector2 stepInterval = new Vector2(2.5f, 0.5f);
+
+    [Tooltip("Step volume when just spawned, and when about to attack.")]
+    [SerializeField] Vector2 stepVolume = new Vector2(0.15f, 1f);
+
     Sprite[] _approachSprites;
+    float _nextStep;
 
     void Reset()
     {
@@ -39,6 +50,24 @@ public class ApproachingEnemy : Enemy
             _approachSprites = variants[Random.Range(0, variants.Length)].sprites;
 
         if (randomFlip && spriteRenderer != null) spriteRenderer.flipX = Random.value < 0.5f;
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+        UpdateSteps();
+    }
+
+    // Steps come faster and louder the closer it gets.
+    void UpdateSteps()
+    {
+        if (stepClips == null || stepClips.Length == 0 || IsRetreating || GameManager.IsOver) return;
+
+        _nextStep -= Time.deltaTime;
+        if (_nextStep > 0f) return;
+
+        _nextStep = Mathf.Lerp(stepInterval.x, stepInterval.y, Threat) * Random.Range(0.8f, 1.2f);
+        Juice.Play(stepClips[Random.Range(0, stepClips.Length)], Mathf.Lerp(stepVolume.x, stepVolume.y, Threat));
     }
 
     protected override void ThreatChanged()

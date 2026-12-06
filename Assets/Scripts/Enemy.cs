@@ -19,6 +19,12 @@ public abstract class Enemy : MonoBehaviour
     [Tooltip("Seconds it takes to fully retreat after being repelled.")]
     [Min(0.1f)] [SerializeField] float retreatDuration = 1.5f;
 
+    [Tooltip("Full screen picture shown when this enemy gets you.")]
+    [SerializeField] Sprite deathScreen;
+
+    [Tooltip("Played when this enemy gets you.")]
+    [SerializeField] AudioClip attackClip;
+
     [Header("Fire")]
     [Tooltip("Approach speed multiplier while the fire is out.")]
     [Min(0f)] [SerializeField] float speedWhenDark = 1f;
@@ -27,6 +33,7 @@ public abstract class Enemy : MonoBehaviour
     [Min(0f)] [SerializeField] float speedWhenBright = 1f;
 
     public EnemyKind Kind => kind;
+    public Sprite DeathScreen => deathScreen;
     public float Threat { get; private set; }
     public bool IsInDanger => !IsRetreating && Threat >= dangerThreshold;
     public bool IsRetreating { get; private set; }
@@ -94,6 +101,7 @@ public abstract class Enemy : MonoBehaviour
     void Attack()
     {
         _hasAttacked = true;
+        Juice.Play(attackClip);
         OnAttack?.Invoke(this);
     }
 

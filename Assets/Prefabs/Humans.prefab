@@ -110,6 +110,7 @@ MonoBehaviour:
   timeToAttack: 20
   dangerThreshold: 0.75
   retreatDuration: 1.5
+  deathScreen: {fileID: 8244449892670243276, guid: 57b969be9b8720ae0b958dbd7c5b3607, type: 3}
   speedWhenDark: 1
   speedWhenBright: 1.6
   spriteRenderer: {fileID: 2120000000000000001}
@@ -121,6 +122,10 @@ MonoBehaviour:
   randomFlip: 1
   minOpacity: 1
   maxApproachOpacity: 1
+  stepClips:
+  - {fileID: 8300000, guid: db06017aaaec08b4a9ee70f97dc59e31, type: 3}
+  - {fileID: 8300000, guid: 7a8536bdf6c07934dac8149c82e19c08, type: 3}
+  - {fileID: 8300000, guid: 4c721a7c6edbb7047a5f3c31f94a375d, type: 3}
 --- !u!114 &1140000000000000002
 MonoBehaviour:
   m_ObjectHideFlags: 0

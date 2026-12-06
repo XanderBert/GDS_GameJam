@@ -109,6 +109,8 @@ MonoBehaviour:
   timeToAttack: 20
   dangerThreshold: 0.75
   retreatDuration: 1.5
+  deathScreen: {fileID: 5689025756001210380, guid: d85c17f2a67bf46da83614fc82a31e2a, type: 3}
+  attackClip: {fileID: 8300000, guid: 3b966c4d628d7614a9e2c2ab5d72cabf, type: 3}
   speedWhenDark: 2
   speedWhenBright: 0.5
   spriteRenderer: {fileID: 2120000000000000001}

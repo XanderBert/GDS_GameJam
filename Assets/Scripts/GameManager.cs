@@ -77,8 +77,11 @@ public class GameManager : MonoBehaviour
 
     void HandleEnemyAttack(Enemy enemy)
     {
+        if (IsGameOver) return;
+
         Killer = enemy;
         EndGame(GameOverReason.Eaten);
+        DeathScreen.Show(enemy.DeathScreen);
     }
 
     public void EndGame(GameOverReason reason)

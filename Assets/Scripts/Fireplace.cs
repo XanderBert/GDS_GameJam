@@ -19,6 +19,9 @@ public class Fireplace : MonoBehaviour
     [Min(0f)] [SerializeField] float lowLightThreshold = 5f;
     [SerializeField] Sprite burnedOutSprite;
 
+    [Tooltip("Full screen picture shown when the fire dies and you freeze.")]
+    [SerializeField] Sprite fireOutScreen;
+
     [Tooltip("Flame layers, stacked by fuel count and sized by heat.")]
     [SerializeField] FireFlames flames;
 
@@ -55,6 +58,7 @@ public class Fireplace : MonoBehaviour
     readonly Dictionary<Burnable, float> _catching = new Dictionary<Burnable, float>();
 
     public IReadOnlyList<Burnable> Burning => _burning;
+    public Sprite FireOutScreen => fireOutScreen;
     public bool IsLit => _burning.Count > 0;
     // Out of fuel but can still be relit.
     public bool IsSmoldering => !IsLit && _emberTimer > 0f;

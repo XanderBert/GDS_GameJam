@@ -1,19 +1,19 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Full screen picture of what killed you. Builds its own canvas, so nothing has to be set up in the scene.
-public class DeathScreen : MonoBehaviour
+// Full screen picture of how the night ended (eaten, frozen, survived). Builds its own canvas, so nothing has to be set up in the scene.
+public class EndScreen : MonoBehaviour
 {
     const float FadeTime = 0.6f;
 
     Image _image;
     float _alpha;
 
-    public static DeathScreen Show(Sprite sprite)
+    public static EndScreen Show(Sprite sprite)
     {
         if (sprite == null) return null;
 
-        var screen = new GameObject("DeathScreen").AddComponent<DeathScreen>();
+        var screen = new GameObject("EndScreen").AddComponent<EndScreen>();
         screen.Build(sprite);
         return screen;
     }

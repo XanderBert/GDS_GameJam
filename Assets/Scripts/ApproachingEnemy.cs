@@ -31,10 +31,10 @@ public class ApproachingEnemy : Enemy
     [SerializeField] AudioClip[] stepClips;
 
     [Tooltip("Seconds between steps when just spawned, and when about to attack.")]
-    [SerializeField] Vector2 stepInterval = new Vector2(2.5f, 0.5f);
+    [SerializeField] Vector2 stepInterval = new Vector2(2.5f, 0.3f);
 
     [Tooltip("Step volume when just spawned, and when about to attack.")]
-    [SerializeField] Vector2 stepVolume = new Vector2(0.35f, 1f);
+    [SerializeField] Vector2 stepVolume = new Vector2(0.55f, 1f);
 
     Sprite[] _approachSprites;
     float _nextStep;
@@ -66,7 +66,9 @@ public class ApproachingEnemy : Enemy
         _nextStep -= Time.deltaTime;
         if (_nextStep > 0f) return;
 
-        _nextStep = Mathf.Lerp(stepInterval.x, stepInterval.y, Threat) * Random.Range(0.8f, 1.2f);
+        // Steps per second climb faster the closer it gets, so the last stretch turns into a run.
+        float stepsPerSecond = Mathf.Lerp(1f / stepInterval.x, 1f / stepInterval.y, Threat * Threat);
+        _nextStep = Random.Range(0.8f, 1.2f) / stepsPerSecond;
         Juice.Play(stepClips[Random.Range(0, stepClips.Length)], Mathf.Lerp(stepVolume.x, stepVolume.y, Threat));
     }
 

@@ -1095,9 +1095,9 @@ MonoBehaviour:
     weight: 0.6
   - prefab: {fileID: 1140000000000000001, guid: 504eec0cf908472394c2ffeaf7a28144, type: 3}
     weight: 1.2
-  spawnInterval: {x: 1.5, y: 3}
-  maxLoose: 6
-  startCount: 3
+  spawnInterval: {x: 3.5, y: 6}
+  maxLoose: 3
+  startCount: 0
   tossVelocity: {x: 3, y: 6}
   tossRandomness: 0.4
   tossSpin: 400

@@ -40,6 +40,8 @@ public class Burnable : MonoBehaviour
     public bool CanBeGrabbed => !IsBurning && !IsHeld;
     public float LightPower => IsBurning ? data.lightPower : 0f;
     public float TimeUntilConsumed { get; private set; }
+    // Seconds this piece burns for in total. Usually the data's duration, longer for special pieces.
+    public float BurnDuration => data.burnDuration * _burnMultiplier;
 
     public event Action<Burnable> OnIgnited;
     public event Action<Burnable> OnConsumed;
@@ -47,6 +49,7 @@ public class Burnable : MonoBehaviour
     public event Action<Burnable> OnReleased;
 
     Collider2D _collider;
+    float _burnMultiplier = 1f;
     ParticleSystem _trail;
     ParticleSystemRenderer _trailRenderer;
     Color _baseColor;
@@ -90,7 +93,7 @@ public class Burnable : MonoBehaviour
             burnLight.lightType = Light2D.LightType.Point;
         }
         burnLight.enabled = false;
-        TimeUntilConsumed = data.burnDuration;
+        TimeUntilConsumed = BurnDuration;
         _flickerSeed = UnityEngine.Random.value * 100f;
 
         CreateTrail();
@@ -237,6 +240,13 @@ public class Burnable : MonoBehaviour
 
     // ---------- burning ----------
 
+    // Makes this piece burn longer (or shorter) than its type normally does. Call before it ignites.
+    public void SetBurnMultiplier(float multiplier)
+    {
+        _burnMultiplier = multiplier;
+        if (!IsBurning) TimeUntilConsumed = BurnDuration;
+    }
+
     // Where to slide to once ignited (set by the fireplace before Ignite).
     public void SettleInto(Vector3 point)
     {
@@ -251,7 +261,7 @@ public class Burnable : MonoBehaviour
         if (IsHeld) Release();
         IsBurning = true;
         _hovered = false;
-        TimeUntilConsumed = data.burnDuration;
+        TimeUntilConsumed = BurnDuration;
 
         // Out of the physics world, into the fire.
         Body.linearVelocity = Vector2.zero;
@@ -298,7 +308,7 @@ public class Burnable : MonoBehaviour
 
     void UpdateBurning()
     {
-        float burnt = 1f - TimeUntilConsumed / data.burnDuration;
+        float burnt = 1f - TimeUntilConsumed / BurnDuration;
 
         if (_hasSettlePoint)
         {
@@ -334,7 +344,7 @@ public class Burnable : MonoBehaviour
 
         _hoverAmount = Mathf.MoveTowards(_hoverAmount, _hovered ? 1f : 0f, Time.deltaTime * 8f);
         float hoverScale = 1f + 0.12f * _hoverAmount + (IsHeld ? 0.1f : 0f);
-        float burnShrink = IsBurning ? Mathf.Lerp(1f, 0.55f, 1f - TimeUntilConsumed / data.burnDuration) : 1f;
+        float burnShrink = IsBurning ? Mathf.Lerp(1f, 0.55f, 1f - TimeUntilConsumed / BurnDuration) : 1f;
 
         float s = hoverScale * burnShrink;
         visual.transform.localScale = new Vector3(_visualBaseScale.x * _squash.x * s, _visualBaseScale.y * _squash.y * s, _visualBaseScale.z);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -38,6 +39,17 @@ public class Fireplace : MonoBehaviour
     [Min(0f)] [SerializeField] float settleSpread = 0.9f;
     [SerializeField] Vector2 settleOffset = new Vector2(0f, -0.2f);
 
+    [Header("Starter Fuel")]
+    [Tooltip("Dropped into the fire at the start of the night, so the player sees how fuel works.")]
+    [SerializeField] Burnable starterFuel;
+    [Min(0)] [SerializeField] int starterCount = 3;
+    [Tooltip("Starter pieces burn this much longer than normal ones, to be forgiving early on.")]
+    [Min(0.1f)] [SerializeField] float starterBurnMultiplier = 1.6f;
+    [Tooltip("How far above the top of the screen the starter pieces appear. Keep it under the play area's ceiling margin.")]
+    [SerializeField] float starterDropAboveScreen = 1f;
+    [Tooltip("Seconds before the first drop, and between drops.")]
+    [SerializeField] Vector2 starterDropDelay = new Vector2(0.6f, 0.45f);
+
     [Header("Embers")]
     [Tooltip("Seconds the embers glow after the last fuel burns out. Fuel that catches in this time relights the fire.")]
     [Min(0f)] [SerializeField] float emberTime = 4f;
@@ -73,7 +85,7 @@ public class Fireplace : MonoBehaviour
         {
             float total = 0f;
             foreach (var burnable in _burning)
-                total += burnable.LightPower * Mathf.Clamp01(burnable.TimeUntilConsumed / burnable.Data.burnDuration);
+                total += burnable.LightPower * Mathf.Clamp01(burnable.TimeUntilConsumed / burnable.BurnDuration);
             return total;
         }
     }
@@ -92,6 +104,35 @@ public class Fireplace : MonoBehaviour
     void Awake()
     {
         RefreshVisuals();
+    }
+
+    void Start()
+    {
+        if (starterFuel != null && starterCount > 0) StartCoroutine(DropStarterFuel());
+    }
+
+    float StarterDropY()
+    {
+        var view = Camera.main;
+        if (view == null) return transform.position.y + 6f;
+        return view.transform.position.y + view.orthographicSize + starterDropAboveScreen;
+    }
+
+    // Starter pieces fall in one by one and catch like any thrown fuel.
+    IEnumerator DropStarterFuel()
+    {
+        yield return new WaitForSeconds(starterDropDelay.x);
+
+        for (int i = 0; i < starterCount; i++)
+        {
+            float x = UnityEngine.Random.Range(-settleSpread, settleSpread) * 0.5f;
+            Vector3 position = new Vector3(transform.position.x + x, StarterDropY(), transform.position.z);
+            var piece = Instantiate(starterFuel, position, Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(-25f, 25f)));
+            piece.SetBurnMultiplier(starterBurnMultiplier);
+            piece.Body.angularVelocity = UnityEngine.Random.Range(-90f, 90f);
+
+            yield return new WaitForSeconds(starterDropDelay.y);
+        }
     }
 
     // Heat drops continuously as fuel burns, so the visuals follow it every frame.

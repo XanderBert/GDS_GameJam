@@ -162,6 +162,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8aa2db9de4f64d56480bf7600ee6b75a, type: 3}
   extinguishClip: {fileID: 8300000, guid: 0c657fe11aad5a0a9aced6d2d1370360, type: 3}
   starterFuel: {fileID: 1140000000000000001, guid: b3e3177eb2044961976125e3d52328b0, type: 3}
+  fireOutSound: {fileID: 8300000, guid: 82424c8234da9e42984a9f783c30411f, type: 3}
   fireOutScreen: {fileID: 3161842345059722650, guid: 56bbae0401380a8b189fb30fb104f2f6, type: 3}
   spriteRenderer: {fileID: 2000000000000000003}
   unlitSprite: {fileID: 6650738528677379693, guid: c5b7e6d0f6d2a3c8ebd34478058fcde9, type: 3}

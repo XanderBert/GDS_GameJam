@@ -15,11 +15,14 @@ public class DayNightCycle : MonoBehaviour
 
     [Tooltip("Full screen picture shown when you survive until daybreak.")]
     [SerializeField] Sprite daybreakScreen;
+    [Tooltip("Win sound played with the daybreak screen.")]
+    [SerializeField] AudioClip daybreakSound;
 
     // 0 at nightfall, 1 at daybreak.
     public float Progress { get; private set; }
     public bool IsDay { get; private set; }
     public Sprite DaybreakScreen => daybreakScreen;
+    public AudioClip DaybreakSound => daybreakSound;
 
     public event Action OnDaybreak;
 

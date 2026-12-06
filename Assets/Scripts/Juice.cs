@@ -36,6 +36,8 @@ public class Juice : MonoBehaviour
     [Range(0f, 1f)] [SerializeField] float ambientVolume = 0.6f;
     [SerializeField] AudioClip beatLoop;
     [Range(0f, 1f)] [SerializeField] float beatVolume = 0.4f;
+    [Tooltip("Seconds the background loops take to fade out when the night ends, so the win/loss sound stands out.")]
+    [Min(0.01f)] [SerializeField] float gameOverFade = 1f;
 
     public static Juice Instance { get; private set; } // Singleton yayayay 
     public Material EffectMaterial => effectMaterial;
@@ -52,6 +54,7 @@ public class Juice : MonoBehaviour
     Vector3 _shakenPosition;
     bool _hitStopping;
     AudioSource[] _voices;
+    readonly System.Collections.Generic.List<AudioSource> _loops = new System.Collections.Generic.List<AudioSource>();
     int _nextVoice;
     ParticleSystem _sparks, _dust, _embers;
 
@@ -87,6 +90,14 @@ public class Juice : MonoBehaviour
         source.volume = volume;
         source.loop = true;
         source.Play();
+        _loops.Add(source);
+    }
+
+    // Unscaled: time is frozen once the game is over.
+    void FadeOutLoops()
+    {
+        foreach (var loop in _loops)
+            loop.volume = Mathf.MoveTowards(loop.volume, 0f, Time.unscaledDeltaTime / gameOverFade);
     }
 
     void OnDestroy()
@@ -147,6 +158,8 @@ public class Juice : MonoBehaviour
 
     void LateUpdate()
     {
+        if (GameManager.IsOver) FadeOutLoops();
+
         if (cameraTransform == null) return;
 
         // Undo last frame's shake, unless somethingelsealready reset the position.

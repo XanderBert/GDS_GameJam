@@ -9,12 +9,13 @@ public class EndScreen : MonoBehaviour
     Image _image;
     float _alpha;
 
-    public static EndScreen Show(Sprite sprite)
+    public static EndScreen Show(Sprite sprite, AudioClip sound = null)
     {
-        if (sprite == null) return null;
-
         var screen = new GameObject("EndScreen").AddComponent<EndScreen>();
-        screen.Build(sprite);
+        if (sprite != null) screen.Build(sprite);
+
+        // Its own source, so the win/loss music plays at its real pitch.
+        if (sound != null) screen.gameObject.AddComponent<AudioSource>().PlayOneShot(sound);
         return screen;
     }
 
@@ -41,6 +42,8 @@ public class EndScreen : MonoBehaviour
     // Unscaled: the game is frozen by the time this shows.
     void Update()
     {
+        if (_image == null) return;
+
         _alpha = Mathf.MoveTowards(_alpha, 1f, Time.unscaledDeltaTime / FadeTime);
         Apply();
     }

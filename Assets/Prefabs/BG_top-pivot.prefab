@@ -163,4 +163,5 @@ MonoBehaviour:
   sky: {fileID: 8065635726023013844}
   nightDuration: 90
   dayAt: 1
+  daybreakSound: {fileID: 8300000, guid: dac98f8f445b2119382918bdb289ada8, type: 3}
   daybreakScreen: {fileID: 4846896553144377880, guid: 80feb0a7a5b5f06cba341d9e299ebecf, type: 3}

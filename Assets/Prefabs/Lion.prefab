@@ -109,6 +109,7 @@ MonoBehaviour:
   timeToAttack: 20
   dangerThreshold: 0.75
   retreatDuration: 1.5
+  deathSound: {fileID: 8300000, guid: 82424c8234da9e42984a9f783c30411f, type: 3}
   deathScreen: {fileID: 5689025756001210380, guid: d85c17f2a67bf46da83614fc82a31e2a, type: 3}
   attackClip: {fileID: 8300000, guid: 3b966c4d628d7614a9e2c2ab5d72cabf, type: 3}
   speedWhenDark: 2

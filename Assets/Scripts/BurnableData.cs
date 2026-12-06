@@ -29,6 +29,8 @@ public class BurnableData : ScriptableObject
     [Range(0.3f, 2f)] public float soundPitch = 1f;
     [Tooltip("Colour this fuel chars to while burning away.")]
     public Color charredColor = new Color(0.25f, 0.08f, 0.03f);
+    [Tooltip("Particle dropped along the path while dragged or flying.")]
+    public Sprite trailParticle;
 
     PhysicsMaterial2D _physicsMaterial;
 

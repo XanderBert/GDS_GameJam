@@ -19,8 +19,12 @@ public class Burnable : MonoBehaviour
     [SerializeField] float hardImpactSpeed = 12f;
 
     [Header("Trail")]
-    [Tooltip("Trail shows above this speed.")]
+    [Tooltip("Pieces only break off above this speed.")]
     [SerializeField] float trailSpeed = 7f;
+    [Tooltip("Pieces dropped per second at full speed.")]
+    [SerializeField] float trailRate = 3f;
+    [Tooltip("Speed at which the full trail rate is reached.")]
+    [SerializeField] float trailFullSpeed = 15f;
 
     [Header("Sorting")]
     [SerializeField] int lyingSortingOrder = 5;
@@ -43,7 +47,8 @@ public class Burnable : MonoBehaviour
     public event Action<Burnable> OnReleased;
 
     Collider2D _collider;
-    TrailRenderer _trail;
+    ParticleSystem _trail;
+    ParticleSystemRenderer _trailRenderer;
     Color _baseColor;
 
     // Visual spring: scale wobbles back to its target after punches.
@@ -91,22 +96,76 @@ public class Burnable : MonoBehaviour
         CreateTrail();
     }
 
+    // Little pieces of this fuel break off and fall away as it moves.
     void CreateTrail()
     {
-        _trail = gameObject.AddComponent<TrailRenderer>();
-        _trail.time = 0.18f;
-        _trail.startWidth = 0.35f;
-        _trail.endWidth = 0f;
-        _trail.minVertexDistance = 0.05f;
-        _trail.sortingOrder = lyingSortingOrder - 1;
-        _trail.emitting = false;
-        if (Juice.Instance != null) _trail.sharedMaterial = Juice.Instance.EffectMaterial;
+        var trailObject = new GameObject("Trail");
+        trailObject.transform.SetParent(transform, false);
+        _trail = trailObject.AddComponent<ParticleSystem>();
+        _trail.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
-        var gradient = new Gradient();
-        gradient.SetKeys(
+        var main = _trail.main;
+        main.playOnAwake = false;
+        main.maxParticles = 100;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.scalingMode = ParticleSystemScalingMode.Shape;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.7f, 1.1f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(0.2f, 1f);
+        main.startSize = new ParticleSystem.MinMaxCurve(0.15f, 0.28f);
+        main.startRotation = new ParticleSystem.MinMaxCurve(0f, 2f * Mathf.PI);
+        main.gravityModifier = 2.5f;
+
+        // Pieces keep a little of the throw, then drop.
+        var inherit = _trail.inheritVelocity;
+        inherit.enabled = true;
+        inherit.mode = ParticleSystemInheritVelocityMode.Initial;
+        inherit.curve = 0.2f;
+
+        // Tumble while falling.
+        var rotation = _trail.rotationOverLifetime;
+        rotation.enabled = true;
+        rotation.z = new ParticleSystem.MinMaxCurve(-6f, 6f);
+
+        var emission = _trail.emission;
+        emission.rateOverTime = 0f;
+        emission.enabled = false;
+
+        var shape = _trail.shape;
+        shape.shapeType = ParticleSystemShapeType.Circle;
+        shape.radius = 0.1f;
+
+        if (data.trailParticle != null)
+        {
+            var sheet = _trail.textureSheetAnimation;
+            sheet.enabled = true;
+            sheet.mode = ParticleSystemAnimationMode.Sprites;
+            sheet.SetSprite(0, data.trailParticle);
+        }
+
+        var sizeOverLifetime = _trail.sizeOverLifetime;
+        sizeOverLifetime.enabled = true;
+        sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(0.7f, 1f), new Keyframe(1f, 0f)));
+
+        var colorOverLifetime = _trail.colorOverLifetime;
+        colorOverLifetime.enabled = true;
+        var fade = new Gradient();
+        fade.SetKeys(
             new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-            new[] { new GradientAlphaKey(0.35f, 0f), new GradientAlphaKey(0f, 1f) });
-        _trail.colorGradient = gradient;
+            new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.7f), new GradientAlphaKey(0f, 1f) });
+        colorOverLifetime.color = fade;
+
+        _trailRenderer = trailObject.GetComponent<ParticleSystemRenderer>();
+        if (Juice.Instance != null) _trailRenderer.sharedMaterial = Juice.Instance.EffectMaterial;
+        _trailRenderer.sortingOrder = lyingSortingOrder - 1;
+
+        _trail.Play();
+    }
+
+    void SetTrailEmitting(bool emitting, float speed = 0f)
+    {
+        var emission = _trail.emission;
+        if (emission.enabled != emitting) emission.enabled = emitting;
+        if (emitting) emission.rateOverTime = trailRate * Mathf.Clamp01(speed / trailFullSpeed);
     }
 
     // ---------- grabbing ----------
@@ -122,7 +181,7 @@ public class Burnable : MonoBehaviour
         
         // Setup proper sorting order so it shows on top!
         visual.sortingOrder = heldSortingOrder;
-        _trail.sortingOrder = heldSortingOrder - 1;
+        _trailRenderer.sortingOrder = heldSortingOrder - 1;
         
         Punch(new Vector2(1.35f, 0.75f));
         Juice.Play(Juice.Instance != null ? Juice.Instance.GrabClip : null, 0.8f, data.soundPitch);
@@ -136,7 +195,7 @@ public class Burnable : MonoBehaviour
 
         IsHeld = false;
         visual.sortingOrder = lyingSortingOrder;
-        _trail.sortingOrder = lyingSortingOrder - 1;
+        _trailRenderer.sortingOrder = lyingSortingOrder - 1;
 
         float speed = Body.linearVelocity.magnitude;
         float strength = Mathf.InverseLerp(2f, 20f, speed);
@@ -199,7 +258,7 @@ public class Burnable : MonoBehaviour
         Body.angularVelocity = 0f;
         Body.simulated = false;
         if (_collider != null) _collider.enabled = false;
-        _trail.emitting = false;
+        SetTrailEmitting(false);
         visual.sortingOrder = burningSortingOrder;
 
         burnLight.color = data.lightColor;
@@ -223,8 +282,8 @@ public class Burnable : MonoBehaviour
 
         if (!IsBurning)
         {
-            bool fast = Body.linearVelocity.sqrMagnitude > trailSpeed * trailSpeed;
-            if (_trail.emitting != fast) _trail.emitting = fast;
+            float speed = Body.linearVelocity.magnitude;
+            SetTrailEmitting(speed > trailSpeed, speed);
 
             // Fell out of the world somehow.
             if (transform.position.y < -50f) Destroy(gameObject);

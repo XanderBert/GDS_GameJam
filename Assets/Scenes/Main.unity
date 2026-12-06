@@ -888,9 +888,9 @@ MonoBehaviour:
   traumaDecay: 1.6
   director: {fileID: 2100000003}
   dangerTrauma: 0.25
-  grabClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  impactClip: {fileID: 0}
+  grabClip: {fileID: 8300000, guid: f8e84c850dbb2bbc79d2fdca21b4f802, type: 3}
+  throwClip: {fileID: 8300000, guid: ea3a059400ee101c8a610ed19779f83f, type: 3}
+  impactClip: {fileID: 8300000, guid: a79034c59155172059571975ea37c1d0, type: 3}
   igniteClip: {fileID: 0}
   spawnClip: {fileID: 0}
   pitchVariation: 0.15

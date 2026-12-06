@@ -25,3 +25,4 @@ MonoBehaviour:
   angularDamping: 0.3
   soundPitch: 0.75
   charredColor: {r: 0.22, g: 0.07, b: 0.03, a: 1}
+  trailParticle: {fileID: 5597564248131343736, guid: 0d273781222cffc4997fd9989dc8b61f, type: 3}

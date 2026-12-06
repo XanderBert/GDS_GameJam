@@ -27,3 +27,4 @@ MonoBehaviour:
   soundPitch: 1.2
   charredColor: {r: 0.2, g: 0.06, b: 0.02, a: 1}
   trailParticle: {fileID: -576354014268724891, guid: 0d273781222cffc4997fd9989dc8b61f, type: 3}
+  burningSparkle: {fileID: 1880707397402530649, guid: 593b2c6bde69280419cd27ee53c9aa52, type: 3}

@@ -16,6 +16,17 @@ public class BurnableData : ScriptableObject
 
     public List<BurnEffect> effects = new List<BurnEffect>();
 
+    [Header("Sparkles")]
+    [Tooltip("Optional. Looping sparkle shown around this fuel while it burns, to make it stand out.")]
+    public GameObject burningSparkle;
+    [Min(0)] public int sparkleCount = 5;
+    [Tooltip("Size of each sparkle compared to the prefab.")]
+    [Min(0.01f)] public float sparkleScale = 0.6f;
+    [Tooltip("Half width and half height of the area the sparkles hop around in.")]
+    public Vector2 sparkleArea = new Vector2(1.1f, 0.9f);
+    [Tooltip("Above the flames, below held fuel.")]
+    public int sparkleSortingOrder = 15;
+
     [Header("Physics")]
     [Min(0.01f)] public float mass = 1f;
     [Range(0f, 1f)] public float bounciness = 0.3f;

@@ -675,11 +675,11 @@ MonoBehaviour:
     - {fileID: 2100000032}
   - prefab: {fileID: 1140000000000000001, guid: af5011e384af4e6ebdf894204fb623ae, type: 3}
     weight: 1
-    unlockTime: 0
+    unlockTime: 90
     spawnPoints:
     - {fileID: 2100000042}
     - {fileID: 2100000052}
-  spawnInterval: {x: 8, y: 15}
+  spawnInterval: {x: 9, y: 17}
   maxActiveEnemies: 3
 --- !u!1 &2100000011
 GameObject:
@@ -1091,11 +1091,14 @@ MonoBehaviour:
   fuel:
   - prefab: {fileID: 1140000000000000001, guid: b3e3177eb2044961976125e3d52328b0, type: 3}
     weight: 1
+    introWeight: 1
   - prefab: {fileID: 1140000000000000001, guid: 00ff4d67c51940229b9b03ec2d039025, type: 3}
     weight: 0.6
+    introWeight: 2
   - prefab: {fileID: 1140000000000000001, guid: 504eec0cf908472394c2ffeaf7a28144, type: 3}
     weight: 1.2
-  spawnInterval: {x: 3.5, y: 6}
+    introWeight: 1
+  spawnInterval: {x: 2.5, y: 4.5}
   maxLoose: 3
   startCount: 0
   tossVelocity: {x: 3, y: 6}

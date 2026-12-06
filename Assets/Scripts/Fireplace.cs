@@ -38,6 +38,12 @@ public class Fireplace : MonoBehaviour
     [Header("Embers")]
     [Tooltip("Seconds the embers glow after the last fuel burns out. Fuel that catches in this time relights the fire.")]
     [Min(0f)] [SerializeField] float emberTime = 4f;
+    [Tooltip("Part of the ember time (from the end) in which the embers blink to warn they are dying.")]
+    [Range(0f, 1f)] [SerializeField] float emberWarning = 0.5f;
+    [Tooltip("Blinks per second when the warning starts, and right before the embers die.")]
+    [SerializeField] Vector2 emberBlinkRate = new Vector2(2f, 7f);
+    [Tooltip("How dark the embers get at the bottom of a blink. 1 = no change.")]
+    [Range(0f, 1f)] [SerializeField] float emberBlinkBrightness = 0.7f;
 
 #if UNITY_EDITOR
     [Header("Debug Mode")]
@@ -52,6 +58,8 @@ public class Fireplace : MonoBehaviour
     public bool IsLit => _burning.Count > 0;
     // Out of fuel but can still be relit.
     public bool IsSmoldering => !IsLit && _emberTimer > 0f;
+    // Burned out for good, the game is lost.
+    public bool IsOut => _isOut;
 
     // Light power of each burning piece, scaled by how much of it is left,
     // so the fire dies down gradually instead of dropping when a piece burns out.
@@ -75,6 +83,7 @@ public class Fireplace : MonoBehaviour
     bool _hasBurned;
     bool _isOut;
     float _emberTimer;
+    float _emberPhase;
 
     void Awake()
     {
@@ -87,7 +96,9 @@ public class Fireplace : MonoBehaviour
         if (IsSmoldering)
         {
             _emberTimer -= Time.deltaTime;
-            if (UnityEngine.Random.value < Time.deltaTime * 6f) Juice.Emit(Juice.Burst.Embers, transform.position, 1);
+            // Starts counting with the warning, so the first blink eases in from full glow.
+            if (EmberWarning > 0f) _emberPhase += Time.deltaTime * Mathf.Lerp(emberBlinkRate.x, emberBlinkRate.y, EmberWarning);
+            if (UnityEngine.Random.value < Time.deltaTime * 15f) Juice.Emit(Juice.Burst.Embers, transform.position, 1);
             if (_emberTimer <= 0f) GoOut();
         }
 
@@ -149,6 +160,7 @@ public class Fireplace : MonoBehaviour
         if (!IsLit)
         {
             _emberTimer = emberTime;
+            _emberPhase = 0f;
             if (emberTime <= 0f) GoOut();
         }
         RefreshVisuals();
@@ -174,9 +186,36 @@ public class Fireplace : MonoBehaviour
             else if (!IsLit) fireLoop.Stop();
         }
 
+        if (IsSmoldering)
+        {
+            UpdateEmberGlow();
+            return;
+        }
+
+        SetColor(Color.white);
         if (IsLit) SetSprite(Warmth < lowLightThreshold ? lowLitSprite : litSprite);
-        else if (IsSmoldering) SetSprite(lowLitSprite);
         else SetSprite(_hasBurned ? burnedOutSprite : unlitSprite);
+    }
+
+    // 0 right after going out, 1 when the embers are about to die.
+    float EmberDying => emberTime > 0f ? 1f - _emberTimer / emberTime : 1f;
+
+    // 0 until the warning starts, 1 when the embers are about to die.
+    float EmberWarning => emberWarning > 0f ? Mathf.InverseLerp(1f - emberWarning, 1f, EmberDying) : 0f;
+
+    // Embers glow steadily, then dim and brighten faster as they are about to die.
+    void UpdateEmberGlow()
+    {
+        SetSprite(lowLitSprite);
+
+        float dip = EmberWarning > 0f ? 0.5f - 0.5f * Mathf.Cos(_emberPhase * 2f * Mathf.PI) : 0f;
+        float brightness = Mathf.Lerp(1f, emberBlinkBrightness, dip);
+        SetColor(new Color(brightness, brightness, brightness));
+    }
+
+    void SetColor(Color color)
+    {
+        if (spriteRenderer != null) spriteRenderer.color = color;
     }
 
     void SetSprite(Sprite sprite)

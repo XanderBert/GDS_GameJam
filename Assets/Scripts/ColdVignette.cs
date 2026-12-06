@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Full screen frost vignette that fades in as the fire runs low
+// Full screen frost vignette that fades in as the fire runs low, and freezes the whole screen once it is out.
 public class ColdVignette : MonoBehaviour
 {
     [SerializeField] Sprite coldSprite;
@@ -44,7 +44,8 @@ public class ColdVignette : MonoBehaviour
 
     void Update()
     {
-        _alpha = Mathf.MoveTowards(_alpha, TargetAlpha(), fadeSpeed * Time.deltaTime);
+        // Unscaled so it still fades in once the game is over and time is frozen.
+        _alpha = Mathf.MoveTowards(_alpha, TargetAlpha(), fadeSpeed * Time.unscaledDeltaTime);
         Apply();
     }
 
@@ -52,6 +53,7 @@ public class ColdVignette : MonoBehaviour
     float TargetAlpha()
     {
         if (fireplace == null) return 0f;
+        if (fireplace.IsOut) return 1f;
 
         float cold = 1f - fireplace.Heat;
         return cold * cold * maxAlpha;

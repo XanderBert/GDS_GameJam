@@ -256,6 +256,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 220613224}
   m_CullTransparentMesh: 1
+--- !u!114 &312163096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 312163088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8c6a337a29243b7bb071a905c6cf527, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSounds
+  hoverClip: {fileID: 8300000, guid: d2347ebbedd5fc679a6f004a914ebb9a, type: 3}
+  clickClip: {fileID: 8300000, guid: d4e42b18364f64af6980b5a0040b438a, type: 3}
+  volume: 0.8
 --- !u!1 &312163088
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,6 +285,7 @@ GameObject:
   - component: {fileID: 312163090}
   - component: {fileID: 312163094}
   - component: {fileID: 312163095}
+  - component: {fileID: 312163096}
   m_Layer: 5
   m_Name: Button (1)
   m_TagString: Untagged
@@ -543,6 +559,21 @@ MonoBehaviour:
   gameScene: Main
   music: {fileID: 8300000, guid: 43d4862c25ef9704ca6846d0c1a8467a, type: 3}
   musicVolume: 0.5
+--- !u!114 &842343636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 842343628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8c6a337a29243b7bb071a905c6cf527, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSounds
+  hoverClip: {fileID: 8300000, guid: d2347ebbedd5fc679a6f004a914ebb9a, type: 3}
+  clickClip: {fileID: 8300000, guid: d4e42b18364f64af6980b5a0040b438a, type: 3}
+  volume: 0.8
 --- !u!1 &842343628
 GameObject:
   m_ObjectHideFlags: 0
@@ -557,6 +588,7 @@ GameObject:
   - component: {fileID: 842343630}
   - component: {fileID: 842343634}
   - component: {fileID: 842343635}
+  - component: {fileID: 842343636}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged

@@ -25,6 +25,9 @@ public abstract class Enemy : MonoBehaviour
     [Tooltip("Played when this enemy gets you.")]
     [SerializeField] AudioClip attackClip;
 
+    [Tooltip("Lose sound played with the death screen.")]
+    [SerializeField] AudioClip deathSound;
+
     [Header("Fire")]
     [Tooltip("Approach speed multiplier while the fire is out.")]
     [Min(0f)] [SerializeField] float speedWhenDark = 1f;
@@ -34,6 +37,7 @@ public abstract class Enemy : MonoBehaviour
 
     public EnemyKind Kind => kind;
     public Sprite DeathScreen => deathScreen;
+    public AudioClip DeathSound => deathSound;
     public float Threat { get; private set; }
     public bool IsInDanger => !IsRetreating && Threat >= dangerThreshold;
     public bool IsRetreating { get; private set; }

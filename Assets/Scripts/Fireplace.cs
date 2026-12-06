@@ -29,6 +29,8 @@ public class Fireplace : MonoBehaviour
 
     [Tooltip("Full screen picture shown when the fire dies and you freeze.")]
     [SerializeField] Sprite fireOutScreen;
+    [Tooltip("Lose sound played with the freeze screen.")]
+    [SerializeField] AudioClip fireOutSound;
 
     [Tooltip("Flame layers, stacked by fuel count and sized by heat.")]
     [SerializeField] FireFlames flames;
@@ -78,6 +80,7 @@ public class Fireplace : MonoBehaviour
 
     public IReadOnlyList<Burnable> Burning => _burning;
     public Sprite FireOutScreen => fireOutScreen;
+    public AudioClip FireOutSound => fireOutSound;
     public bool IsLit => _burning.Count > 0;
     // Out of fuel but can still be relit.
     public bool IsSmoldering => !IsLit && _emberTimer > 0f;

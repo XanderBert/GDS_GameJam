@@ -70,7 +70,7 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
 
         EndGame(GameOverReason.FireOut);
-        EndScreen.Show(fireplace.FireOutScreen);
+        EndScreen.Show(fireplace.FireOutScreen, fireplace.FireOutSound);
     }
 
     void HandleDaybreak()
@@ -78,7 +78,7 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
 
         EndGame(GameOverReason.Daybreak);
-        EndScreen.Show(dayNight.DaybreakScreen);
+        EndScreen.Show(dayNight.DaybreakScreen, dayNight.DaybreakSound);
     }
 
     void HandleEnemyAttack(Enemy enemy)
@@ -87,7 +87,7 @@ public class GameManager : MonoBehaviour
 
         Killer = enemy;
         EndGame(GameOverReason.Eaten);
-        EndScreen.Show(enemy.DeathScreen);
+        EndScreen.Show(enemy.DeathScreen, enemy.DeathSound);
     }
 
     public void EndGame(GameOverReason reason)

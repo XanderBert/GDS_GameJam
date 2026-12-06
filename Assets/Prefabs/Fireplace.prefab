@@ -157,6 +157,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fireLoop: {fileID: 2000000000000000006}
+  heatLoops:
+  - {fileID: 8300000, guid: d16e80f2c14a6a625b096fe68fe7f992, type: 3}
+  - {fileID: 8300000, guid: 8aa2db9de4f64d56480bf7600ee6b75a, type: 3}
+  extinguishClip: {fileID: 8300000, guid: 0c657fe11aad5a0a9aced6d2d1370360, type: 3}
   starterFuel: {fileID: 1140000000000000001, guid: b3e3177eb2044961976125e3d52328b0, type: 3}
   fireOutScreen: {fileID: 3161842345059722650, guid: 56bbae0401380a8b189fb30fb104f2f6, type: 3}
   spriteRenderer: {fileID: 2000000000000000003}

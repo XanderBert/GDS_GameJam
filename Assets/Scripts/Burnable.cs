@@ -187,7 +187,7 @@ public class Burnable : MonoBehaviour
         _trailRenderer.sortingOrder = heldSortingOrder - 1;
         
         Punch(new Vector2(1.35f, 0.75f));
-        Juice.Play(Juice.Instance != null ? Juice.Instance.GrabClip : null, 0.8f, data.soundPitch);
+        data.PlaySound(data.grabClips, Juice.Instance != null ? Juice.Instance.GrabClip : null, 0.8f);
         Juice.Emit(Juice.Burst.Dust, transform.position, 6);
         OnGrabbed?.Invoke(this);
     }
@@ -203,7 +203,7 @@ public class Burnable : MonoBehaviour
         float speed = Body.linearVelocity.magnitude;
         float strength = Mathf.InverseLerp(2f, 20f, speed);
         Punch(new Vector2(1f - 0.3f * strength, 1f + 0.4f * strength));
-        Juice.Play(Juice.Instance != null ? Juice.Instance.ThrowClip : null, strength, data.soundPitch * (1f + 0.3f * strength));
+        data.PlaySound(data.throwClips, Juice.Instance != null ? Juice.Instance.ThrowClip : null, strength, 1f + 0.3f * strength);
         OnReleased?.Invoke(this);
     }
 
@@ -233,7 +233,7 @@ public class Burnable : MonoBehaviour
         bool vertical = Mathf.Abs(normal.y) > Mathf.Abs(normal.x);
         Punch(vertical ? new Vector2(1f + squash, 1f - squash) : new Vector2(1f - squash, 1f + squash));
 
-        Juice.Play(Juice.Instance != null ? Juice.Instance.ImpactClip : null, 0.2f + 0.8f * strength, data.soundPitch);
+        data.PlaySound(data.impactClips, Juice.Instance != null ? Juice.Instance.ImpactClip : null, 0.2f + 0.8f * strength);
         Juice.Emit(Juice.Burst.Dust, point, Mathf.RoundToInt(2 + 10 * strength), normal);
         if (strength > 0.5f) Juice.Shake(0.25f * strength);
     }
@@ -278,6 +278,8 @@ public class Burnable : MonoBehaviour
 
         Punch(new Vector2(1.4f, 1.4f));
         Juice.Emit(Juice.Burst.Sparks, transform.position, 35, Vector2.up);
+        if (data.burningSparkle != null && data.sparkleCount > 0)
+            SparkleSwarm.Create(transform, data.burningSparkle, data.sparkleCount, data.sparkleScale, data.sparkleArea, data.sparkleSortingOrder);
         Juice.Emit(Juice.Burst.Embers, transform.position, 15);
 
         foreach (var effect in data.effects)

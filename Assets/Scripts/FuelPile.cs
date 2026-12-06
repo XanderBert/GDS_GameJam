@@ -11,9 +11,14 @@ public class FuelPile : MonoBehaviour
     {
         public Burnable prefab;
         [Min(0f)] public float weight = 1f;
+        [Tooltip("Weight at the start of the night. Fades to the normal weight over the intro.")]
+        [Min(0f)] public float introWeight = 1f;
     }
 
     [SerializeField] List<FuelOption> fuel = new List<FuelOption>();
+
+    [Tooltip("Seconds over which the intro weights fade to the normal weights.")]
+    [Min(0f)] [SerializeField] float introDuration = 60f;
 
     [Tooltip("Random seconds between new loot guys.")]
     [SerializeField] Vector2 spawnInterval = new Vector2(1.5f, 3f);
@@ -77,7 +82,7 @@ public class FuelPile : MonoBehaviour
         
         burnable.PopIn();
 
-        Juice.Play(Juice.Instance != null ? Juice.Instance.SpawnClip : null, 0.6f, burnable.Data.soundPitch);
+        burnable.Data.PlaySound(burnable.Data.spawnClips, Juice.Instance != null ? Juice.Instance.SpawnClip : null, 0.6f);
         Juice.Emit(Juice.Burst.Dust, transform.position, 8, Vector2.up);
 
         return burnable;
@@ -89,7 +94,7 @@ public class FuelPile : MonoBehaviour
         float total = 0f;
         
         foreach (var option in fuel)
-            if (option.prefab != null) total += option.weight;
+            if (option.prefab != null) total += Weight(option);
         if (total <= 0f) return null;
 
         // Select a random number from 0 tototal weight
@@ -99,12 +104,19 @@ public class FuelPile : MonoBehaviour
         foreach (var option in fuel)
         {
             if (option.prefab == null) continue;
-            roll -= option.weight;
+            roll -= Weight(option);
             
             // Select this prefab
             if (roll <= 0f) return option.prefab;
         }
         return null;
+    }
+
+    // Intro weight at the start of the night, easing into the normal weight.
+    float Weight(FuelOption option)
+    {
+        float intro = introDuration > 0f ? Mathf.Clamp01(Time.timeSinceLevelLoad / introDuration) : 1f;
+        return Mathf.Lerp(option.introWeight, option.weight, intro);
     }
 
     void OnDrawGizmos()
